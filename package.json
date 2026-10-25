@@ -1,0 +1,39 @@
+{
+  "name": "wren-and-crumb",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wren & Crumb bakery café website (Next.js), cake order form and staff portal on Google Apps Script",
+  "scripts": {
+    "predev": "node scripts/sync-menu.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/sync-menu.mjs",
+    "build": "next build",
+    "start": "npx serve@14 out",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "sync-menu": "node scripts/sync-menu.mjs",
+    "mock-api": "node google-apps-script/local-test/server.js 8792",
+    "test:e2e": "playwright test"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.104.2",
+    "next": "^16.4.3",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.3",
+    "prettier": "^3.9.10",
+    "typescript": "^5.9.3"
+  }
+}

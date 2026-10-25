@@ -1,0 +1,130 @@
+import type { Metadata } from 'next';
+import Header from '@/components/site/Header';
+import Footer from '@/components/site/Footer';
+import { BtnArrow } from '@/components/site/icons';
+import MenuTabs from '@/features/menu/MenuTabs';
+import { categories, dishesIn } from '@/data/menu';
+import { SITE_URL } from '@/lib/site';
+import '@/styles/pages.css';
+
+const title = 'Menu | Wren & Crumb, bakery café in York';
+const description =
+  'The Wren & Crumb menu with prices: cakes by the slice, traybakes, pastries, breakfast, lunch, coffee and tea, and bakes to take home.';
+
+export const metadata: Metadata = {
+  title: { absolute: title },
+  description,
+  ...(SITE_URL ? { alternates: { canonical: '/menu' } } : {}),
+  openGraph: { title, description, ...(SITE_URL ? { url: '/menu' } : {}) },
+  twitter: { card: 'summary_large_image', title, description },
+};
+
+export default function MenuPage() {
+  const sections = categories.map((c) => ({ ...c, dishes: dishesIn(c.id) })).filter((c) => c.dishes.length);
+  return (
+    <>
+      <a href="#menu-list" className="skip-link">
+        Skip to the menu
+      </a>
+      <Header current="menu" />
+      <main id="top">
+        <section className="page-hero">
+          <div className="wrap page-hero__grid">
+            <div>
+              <h1 className="display page-hero__title">Our menu</h1>
+              <p className="lead">
+                Cakes and pastries from this morning’s bake, breakfast until 11:30, lunch until 15:00, and
+                coffee and tea all day. Everything is made in our kitchen downstairs.
+              </p>
+              <div className="page-hero__actions">
+                <a className="btn btn--green" href="/#order">
+                  Order a whole cake
+                  <BtnArrow />
+                </a>
+                <a className="link" href="/#visit">
+                  Opening hours
+                </a>
+              </div>
+            </div>
+            <figure className="arch page-hero__fig">
+              <img
+                src="/images/hero-counter.webp"
+                srcSet="/images/hero-counter-800.webp 800w, /images/hero-counter.webp 1400w"
+                sizes="(max-width: 860px) 100vw, 42vw"
+                alt="The counter at Wren & Crumb with layer cakes under glass domes and croissants on boards"
+                style={{ objectPosition: '44% 50%' }}
+              />
+            </figure>
+          </div>
+        </section>
+        <nav className="mtabs" aria-label="Menu sections">
+          <div className="mtabs__inner">
+            {sections.map((c) => (
+              <a key={c.id} href={'#' + c.id} className="mtab">
+                {c.title}
+              </a>
+            ))}
+          </div>
+        </nav>
+        <div id="menu-list">
+          {sections.map((c) => (
+            <section key={c.id} id={c.id} className="msection" aria-labelledby={c.id + '-title'}>
+              <div className="wrap msection__grid">
+                <div className="msection__head">
+                  <h2 id={c.id + '-title'} className="display msection__title">
+                    {c.title}
+                  </h2>
+                  {c.note && <p className="msection__note">{c.note}</p>}
+                </div>
+                <ul className="mlist">
+                  {c.dishes.map((d) => (
+                    <li key={d.name} className="mitem">
+                      <img src={d.image} alt="" loading="lazy" decoding="async" width={96} height={112} />
+                      <div>
+                        <div className="dish__top">
+                          <h3 className="dish__name">{d.name}</h3>
+                          <span className="dish__price">{d.price}</span>
+                        </div>
+                        <p className="dish__text">{d.description}</p>
+                        {d.tag && (
+                          <span className={'tag' + (d.tag === 'Our signature' ? ' tag--signature' : '')}>
+                            {d.tag}
+                          </span>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ))}
+        </div>
+        <section className="mclose" aria-labelledby="mclose-title">
+          <div className="wrap">
+            <div className="mclose__grid">
+              <div>
+                <h2 id="mclose-title" className="display mclose__title">
+                  Want the whole cake?
+                </h2>
+                <p>
+                  Six of our cakes can be ordered whole, in two sizes, with a message piped on top. Order
+                  online with 48 hours’ notice and collect from the counter.
+                </p>
+              </div>
+              <a className="btn btn--cream" href="/#order">
+                Order a cake
+                <BtnArrow />
+              </a>
+            </div>
+            <p className="mclose__allergy">
+              Our kitchen handles nuts, gluten, eggs, dairy and sesame. Please tell us about any allergies
+              when you order and we’ll help you choose. Prices include VAT.
+            </p>
+          </div>
+        </section>
+      </main>
+      <Footer />
+      <MenuTabs />
+    </>
+  );
+}

@@ -1,0 +1,21 @@
+node_modules/
+.next/
+out/
+.env*.local
+.env
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+.netlify/
+
+# generated before each build by scripts/sync-menu.mjs
+src/data/menu.json
+public/images/menu/
+
+# Playwright
+test-results/
+playwright-report/
+
+# written by `next dev` for AI coding tools
+AGENTS.md
+CLAUDE.md
