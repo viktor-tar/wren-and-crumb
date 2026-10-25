@@ -85,7 +85,11 @@ function setupMenu() {
       settings.appendRow(['menuBuildHook', '', 'Netlify build hook address: "Publish menu to the website" calls it']);
   }
   var folder = wcMenuFolder_(), have = {}, it = folder.getFiles(), added = 0, failed = [];
-  while (it.hasNext()) have[it.next().getName()] = true;
+  while (it.hasNext()) {
+    var f = it.next();
+    if (f.getSize() > 0) have[f.getName()] = true;
+    else f.setTrashed(true); // an empty copy from an interrupted run: fetch it again
+  }
   WC_MENU_SEED.forEach(function (r) {
     var name = r[5];
     if (!name || have[name]) return;
@@ -108,7 +112,9 @@ function wcFetchPhoto_(name) {
   try {
     var res = UrlFetchApp.fetch(WC_MENU_PHOTO_SOURCE + encodeURIComponent(name), { muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) { Logger.log(name + ': HTTP ' + res.getResponseCode()); return null; }
-    return res.getBlob().setContentType(wcPhotoType_(name)).setName(name);
+    var blob = res.getBlob();
+    if (!blob.getBytes().length) { Logger.log(name + ': empty file'); return null; }
+    return blob.setContentType(wcPhotoType_(name)).setName(name);
   } catch (e) {
     Logger.log(name + ': ' + e.message);
     return null;
