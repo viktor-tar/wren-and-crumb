@@ -4,7 +4,7 @@ import Footer from '@/components/site/Footer';
 import { BtnArrow } from '@/components/site/icons';
 import MenuTabs from '@/features/menu/MenuTabs';
 import { categories, dishesIn } from '@/data/menu';
-import { SITE_URL } from '@/lib/site';
+import { OG_BASE, SITE_URL } from '@/lib/site';
 import '@/styles/pages.css';
 
 const title = 'Menu | Wren & Crumb, bakery café in York';
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   ...(SITE_URL ? { alternates: { canonical: '/menu' } } : {}),
-  openGraph: { title, description, ...(SITE_URL ? { url: '/menu' } : {}) },
+  openGraph: { ...OG_BASE, title, description, ...(SITE_URL ? { url: '/menu' } : {}) },
   twitter: { card: 'summary_large_image', title, description },
 };
 

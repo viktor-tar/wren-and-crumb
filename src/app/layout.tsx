@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { SITE_URL } from '@/lib/site';
+import { OG_BASE, SITE_URL } from '@/lib/site';
 import Providers from './providers';
 import '@/styles/base.css';
 
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
   title: 'Wren & Crumb',
-  openGraph: { type: 'website', ...(SITE_URL ? { images: ['/images/social-share.jpg'] } : {}) },
+  openGraph: OG_BASE,
   twitter: { card: 'summary_large_image' },
   icons: { icon: '/favicon.png', apple: '/apple-touch-icon.png' },
 };

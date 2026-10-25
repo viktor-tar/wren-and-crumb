@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/site/Header';
 import Footer from '@/components/site/Footer';
 import { BtnArrow } from '@/components/site/icons';
-import { CAFE, SITE_URL } from '@/lib/site';
+import { CAFE, OG_BASE, SITE_URL } from '@/lib/site';
 import '@/styles/pages.css';
 
 const title = 'Our story | Wren & Crumb, Fossgate, York';
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   ...(SITE_URL ? { alternates: { canonical: '/about' } } : {}),
-  openGraph: { title, description, ...(SITE_URL ? { url: '/about' } : {}) },
+  openGraph: { ...OG_BASE, title, description, ...(SITE_URL ? { url: '/about' } : {}) },
   twitter: { card: 'summary_large_image', title, description },
 };
 

@@ -10,7 +10,7 @@ import Visit from '@/components/home/Visit';
 import Instagram from '@/components/home/Instagram';
 import LocalBusiness from '@/components/LocalBusiness';
 import FilmMode from '@/features/home/FilmMode';
-import { SITE_URL } from '@/lib/site';
+import { OG_BASE, SITE_URL } from '@/lib/site';
 import '@/styles/home.css';
 
 const title = 'Wren & Crumb | Bakery café and celebration cakes on Fossgate, York';
@@ -21,12 +21,7 @@ export const metadata: Metadata = {
   title: { absolute: title },
   description,
   ...(SITE_URL ? { alternates: { canonical: '/' } } : {}),
-  openGraph: {
-    title,
-    description,
-    type: 'website',
-    ...(SITE_URL ? { url: '/', images: ['/images/social-share.jpg'] } : {}),
-  },
+  openGraph: { ...OG_BASE, title, description, ...(SITE_URL ? { url: '/' } : {}) },
   twitter: { card: 'summary_large_image', title, description },
 };
 

@@ -9,6 +9,14 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || 
 
 export const SITE_NAME = 'Wren & Crumb';
 
+/** Open Graph fields every page shares. A page's own openGraph replaces the layout's whole, so pages spread this in. */
+export const OG_BASE = {
+  type: 'website' as const,
+  siteName: SITE_NAME,
+  locale: 'en_GB',
+  ...(SITE_URL ? { images: ['/images/social-share.jpg'] } : {}),
+};
+
 /** The café's details, used on every page. All of it is fictional: the phone numbers are Ofcom drama numbers. */
 export const CAFE = {
   street: 'Fossgate',
