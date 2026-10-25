@@ -8,7 +8,7 @@
  * Without a connected sheet (NEXT_PUBLIC_ORDER_API_URL empty) the form still works as a preview and says so on send.
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { cakes as builtCakes, sizes as builtSizes, pounds } from '@/data/menu';
 import {
@@ -84,6 +84,7 @@ export default function OrderForm() {
   const refs = useRef<Partial<Record<Field, HTMLElement | null>>>({});
   const doneRef = useRef<HTMLDivElement>(null);
 
+  const queryClient = useQueryClient();
   const slotsQ = useQuery({
     queryKey: ['order-slots', f.date],
     queryFn: () =>
@@ -188,6 +189,8 @@ export default function OrderForm() {
         { offline: OFFLINE, timeoutMs: 45000 },
       );
       setDone(res);
+      // the times just taken are no longer free: ask the sheet again for the next order
+      void queryClient.invalidateQueries({ queryKey: ['order-slots'] });
       setTimeout(() => {
         doneRef.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
         doneRef.current?.focus({ preventScroll: true });
@@ -421,9 +424,17 @@ export default function OrderForm() {
               ? 'We’re closed that day. Please choose another.'
               : dayFull
                 ? 'We’re fully booked for cakes that day. Please choose another.'
-                : f.date
-                  ? longDate(f.date) + '. Times that are crossed out are already full.'
-                  : 'Cakes need 48 hours’ notice. The earliest day is ' + longDate(earliest) + '.'}
+                : f.date && f.date < earliest
+                  ? longDate(f.date) +
+                    ' is too soon: cakes need 48 hours’ notice. The earliest day is ' +
+                    longDate(earliest) +
+                    '.'
+                  : f.date
+                    ? longDate(f.date) +
+                      (slots.some((s) => s.state === 'late')
+                        ? '. Times that are crossed out are full or too soon.'
+                        : '. Times that are crossed out are already full.')
+                    : 'Cakes need 48 hours’ notice. The earliest day is ' + longDate(earliest) + '.'}
           </p>
         </div>
       </fieldset>

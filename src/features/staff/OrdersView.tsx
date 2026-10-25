@@ -91,6 +91,8 @@ export default function OrdersView(props: {
     refetchOnWindowFocus: true,
   });
   const D: Day | undefined = q.data;
+  // while another day loads, the previous day's answer stays on screen: show it as loading, not as that day
+  const loadingDay = q.isPlaceholderData;
   useEffect(() => {
     if (!q.isError) return;
     const e = q.error as ApiError;
@@ -197,18 +199,24 @@ export default function OrdersView(props: {
           <>
             <div className="staff__dayline">
               <h1 className="staff__serif staff__dayname">
-                {longDate(D.date)}
-                {D.date === D.today ? ' (today)' : ''}
+                {longDate(loadingDay && date ? date : D.date)}
+                {!loadingDay && D.date === D.today ? ' (today)' : ''}
               </h1>
               <span className="staff__fresh" role="status">
-                {q.isFetching
-                  ? 'Updating…'
-                  : D.hours.closed
-                    ? 'Closed this day.'
-                    : `Open ${D.hours.opens}–${D.hours.closes}.`}
+                {loadingDay
+                  ? 'Opening this day…'
+                  : q.isFetching
+                    ? 'Updating…'
+                    : D.hours.closed
+                      ? 'Closed this day.'
+                      : `Open ${D.hours.opens}–${D.hours.closes}.`}
               </span>
             </div>
-            <div className="staff__sum">
+            <div
+              className="staff__sum"
+              style={loadingDay ? { opacity: 0.45 } : undefined}
+              aria-busy={loadingDay}
+            >
               <Tile
                 n={live.length + ' / ' + D.settings.cakesPerDay}
                 l="Cakes for this day"
@@ -219,7 +227,11 @@ export default function OrdersView(props: {
               <Tile n={D.summary.ready} l="Ready to collect" />
               <Tile n={'£' + D.summary.value.toFixed(2).replace(/\.00$/, '')} l="Taken on collection" />
             </div>
-            <div className="staff__cols">
+            <div
+              className="staff__cols"
+              style={loadingDay ? { opacity: 0.45 } : undefined}
+              aria-busy={loadingDay}
+            >
               <div style={{ display: 'grid', gap: 20 }}>
                 <section className="staff__panel" aria-label="New orders">
                   <div className="staff__panel-head">
@@ -255,7 +267,11 @@ export default function OrdersView(props: {
                     shown.map((o) => <Row key={o.id} o={o} on={o.id === sel} onPick={() => pick(o.id)} />)
                   ) : (
                     <p className="staff__empty">
-                      {D.orders.length ? 'No orders match.' : 'No cakes to collect on this day.'}
+                      {loadingDay
+                        ? 'Opening this day…'
+                        : D.orders.length
+                          ? 'No orders match.'
+                          : 'No cakes to collect on this day.'}
                     </p>
                   )}
                 </section>
@@ -296,7 +312,9 @@ export default function OrdersView(props: {
                       ))}
                     </div>
                   ) : (
-                    <p className="staff__empty">Nothing to bake for this day.</p>
+                    <p className="staff__empty">
+                      {loadingDay ? 'Opening this day…' : 'Nothing to bake for this day.'}
+                    </p>
                   )}
                 </section>
               </div>

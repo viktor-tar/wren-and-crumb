@@ -79,7 +79,7 @@ function makeEnv(opts) {
     // Drive and UrlFetch, just enough for Menu.gs: photos live in memory; "downloads" read public/images/dishes
     DriveApp: (() => {
       const files = state.files = state.files || {}, folders = state.folders = state.folders || {};
-      const fileObj = f => ({ getId: () => f.id, getName: () => f.name, getMimeType: () => f.type, getSize: () => f.bytes.length,
+      const fileObj = f => ({ getId: () => f.id, getName: () => f.name, getMimeType: () => f.type, getSize: () => f.bytes.length, setTrashed: v => { if (v) delete files[f.id]; },
         getLastUpdated: () => new RealDate(f.updated), getBlob: () => ({ getBytes: () => Array.from(f.bytes).map(x => (x > 127 ? x - 256 : x)) }),
         getParents: () => { let done = false; return { hasNext: () => !done, next: () => { done = true; return folderObj(folders[f.parent]); } }; } });
       const folderObj = d => ({ getId: () => d.id, getFiles: () => { const l = Object.values(files).filter(f => f.parent === d.id); let i = 0; return { hasNext: () => i < l.length, next: () => fileObj(l[i++]) }; },
@@ -97,7 +97,7 @@ function makeEnv(opts) {
       if (!f || !fs.existsSync(f)) return { getResponseCode: () => (m ? 404 : 200), getBlob: () => null };
       const bytes = fs.readFileSync(f), type = f.endsWith('.jpg') ? 'image/jpeg' : f.endsWith('.webp') ? 'image/webp' : 'image/avif';
       return { getResponseCode: () => 200, getContentText: () => JSON.stringify({ content: bytes.toString('base64') }),
-        getBlob: () => ({ name: '', type, bytes, setName(n) { this.name = n; return this; } }) };
+        getBlob: () => ({ name: '', type, bytes, getBytes() { return this.bytes; }, setContentType(t) { this.type = t; return this; }, setName(n) { this.name = n; return this; } }) };
     } },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: t => ({ text: t, setMimeType() { return this; }, getContent() { return this.text; } }) },
     JSON, Math, parseInt, parseFloat, isNaN, String, Number, Array, Object, Error, RegExp

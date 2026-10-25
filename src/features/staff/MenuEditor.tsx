@@ -716,7 +716,7 @@ function DishDialog(props: {
                   value={f.tag}
                   onChange={set('tag')}
                   maxLength={24}
-                  placeholder="For example: Vegan"
+                  placeholder="e.g. Vegan"
                 />,
               )}
               <datalist id="dish-tags">

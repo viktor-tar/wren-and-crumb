@@ -57,6 +57,38 @@ test('a collection time that is full cannot be chosen', async ({ page }) => {
   await expect(page.locator('.slot', { hasText: '12:30' })).toBeEnabled();
 });
 
+test('after an order, the next order sees the times it just took', async ({ page }) => {
+  const date = await earliest();
+  await api({
+    action: 'order',
+    date,
+    time: '10:30',
+    cake: 'Lemon Drizzle',
+    size: '6',
+    name: 'Someone',
+    email: 'a@example.com',
+    phone: '07700 900123',
+  });
+  await fillCake(page);
+  await page.locator('.slot:not([disabled])', { hasText: '10:30' }).click();
+  await page.fill('input[name=name]', 'Emma Clarke');
+  await page.fill('input[name=phone]', '07700 900123');
+  await page.fill('input[name=email]', 'emma@example.com');
+  await page.getByRole('button', { name: 'Send my order' }).click();
+  await expect(page.locator('.done')).toBeVisible();
+  await page.getByRole('button', { name: 'Order another cake' }).click();
+  await expect(page.locator('.slot', { hasText: '10:30' })).toBeDisabled();
+});
+
+test('a day that is too soon says so', async ({ page }) => {
+  const cfg = await api<{ today: string }>({ action: 'config' });
+  const [y, m, d] = cfg.today.split('-').map(Number);
+  const tomorrow = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  await page.goto('/#order');
+  await page.fill('input[name=date]', tomorrow);
+  await expect(page.locator('#date-hint')).toContainText('is too soon: cakes need 48 hours’ notice');
+});
+
 test('the sheet refuses orders without 48 hours’ notice', async () => {
   const cfg = await api<{ today: string }>({ action: 'config' });
   const [y, m, d] = cfg.today.split('-').map(Number);
