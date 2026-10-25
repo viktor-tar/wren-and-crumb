@@ -16,9 +16,9 @@ var WC_MENU_CATEGORIES = ['Cakes by the Slice', 'Traybakes & Tarts', 'Pastries &
   'Savoury & Lunch', 'Coffee, Tea & Drinks', 'To Take Home'];
 var WC_MENU_TAGS = ['Our signature', 'Vegan', 'Gluten-free', 'New', 'Seasonal'];
 var WC_MENU_FOLDER = 'Wren & Crumb menu photos';
-/* Where setupMenu() copies the starting photos from: the website's repository, through the GitHub API (it returns the file
-   inside JSON, which Apps Script accepts). */
-var WC_MENU_PHOTO_SOURCE = 'https://api.github.com/repos/viktor-tar/wren-and-crumb/contents/public/images/dishes/';
+/* Where setupMenu() copies the starting photos from: the website's public repository, as plain files (the GitHub API
+   refuses most requests from Google's servers because of its rate limit). */
+var WC_MENU_PHOTO_SOURCE = 'https://raw.githubusercontent.com/viktor-tar/wren-and-crumb/main/public/images/dishes/';
 var WC_MENU_MAX_PHOTO = 4 * 1024 * 1024;
 
 /* The menu the tab starts with: name, description, price, category, menu order, photo, favourite, tag, active. */
@@ -106,12 +106,9 @@ function wcPhotoType_(name) {
 /** Downloads a starter photo; null (and a log line saying why) if it can't. */
 function wcFetchPhoto_(name) {
   try {
-    var res = UrlFetchApp.fetch(WC_MENU_PHOTO_SOURCE + encodeURIComponent(name), {
-      muteHttpExceptions: true, headers: { Accept: 'application/vnd.github+json' }
-    });
+    var res = UrlFetchApp.fetch(WC_MENU_PHOTO_SOURCE + encodeURIComponent(name), { muteHttpExceptions: true });
     if (res.getResponseCode() !== 200) { Logger.log(name + ': HTTP ' + res.getResponseCode()); return null; }
-    var file = JSON.parse(res.getContentText());
-    return Utilities.newBlob(Utilities.base64Decode(file.content.replace(/\s/g, '')), wcPhotoType_(name), name);
+    return res.getBlob().setContentType(wcPhotoType_(name)).setName(name);
   } catch (e) {
     Logger.log(name + ': ' + e.message);
     return null;
