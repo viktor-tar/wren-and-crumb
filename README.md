@@ -54,7 +54,10 @@ its team, phone numbers (Ofcom drama numbers), email address and social media ac
 - **To bake:** the day's cakes added up by cake and size, for the kitchen.
 - Staff add orders taken over the phone and edit any order.
 
-![Cake orders in the staff portal](docs/screenshots/staff-orders.jpg)
+![A cake order from the website to the staff portal, with the emails and the Google Sheet](docs/screenshots/order-flow.gif)
+
+The staff portal is password-protected, so the recording shows it in use. To try it yourself, run the project
+locally with the mock backend (see [Running locally](#running-locally) for the sign-in details).
 
 ### Staff portal: menu editor
 
@@ -64,7 +67,7 @@ its team, phone numbers (Ofcom drama numbers), email address and social media ac
 - Dish photos are uploaded straight from the browser. Large images are made smaller before upload.
 - Saving publishes the change: the website rebuilds itself with the new menu.
 
-![The menu editor](docs/screenshots/staff-menu.jpg)
+![Changing a price in the menu editor and seeing it on the website](docs/screenshots/menu-update.gif)
 
 ### On a phone
 
@@ -130,6 +133,7 @@ Dish photos are stored in a Google Drive folder and copied into the site when it
 | Area       | Technology                                                            |
 | ---------- | --------------------------------------------------------------------- |
 | Frontend   | Next.js 16 (App Router, static export), React 19, TypeScript (strict) |
+| Styling    | Plain CSS with BEM class names and design tokens (custom properties)  |
 | Data       | TanStack Query, native `fetch`                                        |
 | Validation | Zod for every API response and form                                   |
 | Backend    | Google Apps Script, Google Sheets, Google Drive, Gmail                |
