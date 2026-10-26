@@ -19,7 +19,8 @@ export default function NotFound() {
             <p className="not-found__code">Page not found</p>
             <h1 className="display">This slice has already gone.</h1>
             <p>
-              The page you were looking for has moved or never existed. The counter is still full, though.
+              The page you were looking for has moved or crumbled away, but there’s still plenty to enjoy on
+              the counter.
             </p>
             <div className="not-found__links">
               <a className="btn btn--green" href="/">

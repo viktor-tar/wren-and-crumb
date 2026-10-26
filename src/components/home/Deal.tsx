@@ -4,11 +4,11 @@ export default function Deal() {
       <div className="wrap deal__grid">
         <div data-reveal>
           <h2 id="deal-title" className="display deal__title">
-            Pastry and a coffee for £5.50
+            A morning ritual for £5.50
           </h2>
           <p>
-            Every morning until 11:30. Any pastry from the counter with a flat white, latte, cappuccino or pot
-            of tea. To eat in or take away.
+            Start your day the sweet way. Until 11:30, pair any pastry from the counter with a flat white,
+            latte, cappuccino or a pot of tea. Stay a while, or take it with you.
           </p>
         </div>
         <div className="deal__pics" aria-hidden="true" data-reveal="stagger">

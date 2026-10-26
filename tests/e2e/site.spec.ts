@@ -4,7 +4,7 @@ test.use({ reducedMotion: 'reduce' });
 
 test('the home page shows the café, the counter and the order form', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('h1')).toHaveText('Homemade cakes, fresh bakes and good coffee.');
+  await expect(page.locator('h1')).toHaveText('Where every crumb is baked with care.');
   await expect(page.locator('.counter__grid .dish')).toHaveCount(8);
   await expect(page.locator('.counter__grid')).toContainText('Raspberry & Pistachio Layer Cake');
 

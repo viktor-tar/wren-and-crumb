@@ -13,9 +13,9 @@ import FilmMode from '@/features/home/FilmMode';
 import { OG_BASE, SITE_URL } from '@/lib/site';
 import '@/styles/home.css';
 
-const title = 'Wren & Crumb | Bakery café and celebration cakes on Fossgate, York';
+const title = 'Wren & Crumb | Artisan bakery café and celebration cakes, Fossgate, York';
 const description =
-  'Wren & Crumb is a bakery café on Fossgate, York. Homemade cakes, pastries and coffee to eat in or take away, and celebration cakes to order online for collection.';
+  'An independent bakery café on historic Fossgate, York. Cakes, pastries and coffee baked from scratch each morning, and celebration cakes made to order.';
 
 export const metadata: Metadata = {
   title: { absolute: title },

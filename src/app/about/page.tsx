@@ -7,7 +7,7 @@ import '@/styles/pages.css';
 
 const title = 'Our story | Wren & Crumb, Fossgate, York';
 const description =
-  'How a Saturday cake stall on Shambles Market became Wren & Crumb, a bakery café on Fossgate in York. Meet the team and find out how to get here.';
+  'The story of Wren & Crumb, from a Saturday cake stall on Shambles Market to a much-loved bakery café on Fossgate, York. Meet our team and plan your visit.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -21,35 +21,35 @@ const TEAM = [
   {
     name: 'Clara',
     role: 'Owner',
-    text: 'Started the market stall in 2015 and still runs the counter most days.',
+    text: 'Founded the market stall in 2015, and can still be found behind the counter most days.',
     img: 'staff-counter',
     pos: '48% 30%',
   },
   {
     name: 'Ellie',
     role: 'Cake decorator',
-    text: 'Pipes every name on every celebration cake.',
+    text: 'Our cake artist, who pipes every name and flourish by hand.',
     img: 'staff-decorator',
     pos: '62% 30%',
   },
   {
     name: 'Priya',
     role: 'Pastry chef',
-    text: 'Folds the croissant dough a day ahead, so it’s ready at five.',
+    text: 'Folds the croissant dough a day ahead, for the flakiest, most buttery layers.',
     img: 'staff-pastry',
     pos: '42% 30%',
   },
   {
     name: 'Tom',
     role: 'Barista',
-    text: 'Has the grinder dialled in by quarter to eight.',
+    text: 'Has the grinder perfectly dialled in long before the doors open.',
     img: 'staff-barista',
     pos: '38% 30%',
   },
   {
     name: 'George',
     role: 'Saturdays',
-    text: 'Clara’s dad. Hands over the cake boxes and checks every order twice.',
+    text: 'Clara’s dad and our Saturday stalwart, who checks every order twice.',
     img: 'staff-weekend',
     pos: '58% 30%',
   },
@@ -68,8 +68,9 @@ export default function AboutPage() {
             <div>
               <h1 className="display page-hero__title">From a market stall to Fossgate</h1>
               <p className="lead">
-                Wren &amp; Crumb is a small bakery café in the middle of York. We bake everything downstairs
-                each morning and serve it upstairs, by the slice, by the box or as a whole cake.
+                Wren &amp; Crumb is a small, family-run bakery café in the heart of York. Each morning our
+                kitchen downstairs fills with fresh bakes, served upstairs by the slice, by the box, or as a
+                cake for your celebration.
               </p>
             </div>
             <figure className="arch page-hero__fig">
@@ -100,13 +101,13 @@ export default function AboutPage() {
                 <p className="story__year">2015</p>
                 <h2 className="display story__title">A trestle table on Shambles Market</h2>
                 <p>
-                  Clara baked her first cakes for the market at her kitchen table, three or four of them on a
-                  Friday night. Every Saturday she sold them by the slice from a trestle table, and most weeks
-                  the queue had finished them by noon.
+                  Clara baked her very first cakes for the market at her own kitchen table, three or four at a
+                  time on a Friday night. Each Saturday she sold them by the slice from a humble trestle
+                  table, and more often than not the last crumb was gone by noon.
                 </p>
                 <p>
-                  Three years later she had regulars, a list of birthday cake orders and nowhere left to put
-                  the tins. It was time for a shop.
+                  Three years on, she had loyal regulars, a growing list of birthday orders and not a single
+                  cupboard left for the tins. It was time for a shop of her own.
                 </p>
               </div>
             </div>
@@ -125,13 +126,13 @@ export default function AboutPage() {
                 <p className="story__year">2018</p>
                 <h2 className="display story__title">A haberdasher’s shop on Fossgate</h2>
                 <p>
-                  In the autumn of 2018 we took on a narrow Georgian shop a few doors from Foss Bridge. It had
-                  been a haberdasher’s, and the wall of small wooden drawers behind the counter is still
-                  there. Today it holds the sprinkles, the birthday candles and the cake boxes.
+                  In the autumn of 2018 we found our home: a narrow Georgian shop a few doors from Foss
+                  Bridge. It had once been a haberdasher’s, and its wall of little wooden drawers still stands
+                  behind the counter, now filled with sprinkles, birthday candles and cake boxes.
                 </p>
                 <p>
-                  The bakery is downstairs. The ovens go on at five, and everything on the counter is baked
-                  the same morning.
+                  Downstairs is the bakery, where the ovens are lit before dawn and everything on the counter
+                  is baked fresh that very morning.
                 </p>
               </div>
             </div>
@@ -150,11 +151,14 @@ export default function AboutPage() {
                 <p className="story__year">The name</p>
                 <h2 className="display story__title">The wrens came with the building</h2>
                 <p>
-                  The week we got the keys, a pair of wrens nested in the ivy by the back door. They’ve come
-                  back every spring since, so the shop became Wren &amp; Crumb, and a little brown wren is
-                  stitched on every apron.
+                  The very week we got the keys, a pair of wrens built their nest in the ivy by the back door.
+                  They’ve returned every spring since, so the name chose itself, and a little brown wren is
+                  now stitched onto every apron.
                 </p>
-                <p>In summer the courtyard is open, and you can have your coffee out there with them.</p>
+                <p>
+                  In summer the courtyard opens its gate, and you’re welcome to enjoy your coffee in their
+                  company.
+                </p>
               </div>
             </div>
           </div>
@@ -163,25 +167,25 @@ export default function AboutPage() {
         <section className="values" aria-labelledby="values-title">
           <div className="wrap">
             <h2 id="values-title" className="display h2" data-reveal>
-              How we bake
+              Our baking promise
             </h2>
             <ul className="values__list" data-reveal="stagger">
               <li>
-                <h3>Baked here, every morning</h3>
+                <h3>Baked fresh, every morning</h3>
                 <p>
-                  Nothing is bought in and nothing is kept for tomorrow. Whatever is left at the end of the
-                  day goes to a food charity a few streets away.
+                  Nothing is bought in and nothing is saved for tomorrow. Whatever remains at the close of day
+                  is shared with a local food charity a few streets away.
                 </p>
               </li>
               <li>
                 <h3>Made from scratch</h3>
                 <p>
-                  We make our own jam, granola, lemon curd and rough puff pastry, and the sourdough starter is
-                  older than the shop.
+                  Our jams, granola, lemon curd and rough puff pastry are all made by hand, and our sourdough
+                  starter is even older than the shop.
                 </p>
               </li>
               <li>
-                <h3>Yorkshire where we can</h3>
+                <h3>The best of Yorkshire</h3>
                 <p>
                   Flour milled in North Yorkshire, free-range eggs from a farm near Malton, and milk and cream
                   from the Dales.
@@ -195,9 +199,9 @@ export default function AboutPage() {
           <div className="wrap">
             <div className="section-head" data-reveal>
               <h2 id="team-title" className="display h2">
-                Who you’ll meet
+                The faces behind the counter
               </h2>
-              <p>The shop is small enough that you’ll see the same faces every time you come in.</p>
+              <p>We’re a small team, so it won’t be long before you’re greeted like an old friend.</p>
             </div>
             <ul className="team__grid" data-reveal="stagger">
               {TEAM.map((t) => (
@@ -234,15 +238,15 @@ export default function AboutPage() {
                 <div>
                   <dt>On foot</dt>
                   <dd>
-                    Fossgate runs from Pavement down to Foss Bridge. We’re a few doors from the bridge, about
-                    ten minutes from York Minster and twenty from the station.
+                    Fossgate runs from Pavement down to Foss Bridge, and you’ll find us just a few doors from
+                    the bridge: a ten-minute stroll from York Minster, and twenty from the station.
                   </dd>
                 </div>
                 <div>
                   <dt>By car</dt>
                   <dd>
-                    The nearest car park is Foss Bank, about ten minutes’ walk away. On busy days, Park &amp;
-                    Ride into the city centre is easier.
+                    The nearest car park is Foss Bank, about ten minutes on foot. On busy days, Park &amp;
+                    Ride into the city centre is the easiest way in.
                   </dd>
                 </div>
                 <div>

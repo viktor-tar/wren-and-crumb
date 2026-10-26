@@ -7,11 +7,12 @@ export default function Order() {
       <div className="wrap">
         <div className="order__head" data-reveal="stagger">
           <h2 id="order-title" className="display h2">
-            Order a celebration cake
+            Celebration cakes, made to order
           </h2>
           <p className="order__intro" id="order-intro">
-            Choose a cake and a size, pick a day to collect it, and we’ll pipe your message on top. We need 48
-            hours’ notice, and you pay when you collect.
+            Every milestone deserves a showstopper. Choose your cake and size, pick a day to collect it, and
+            we’ll pipe your message on top by hand. We kindly ask for 48 hours’ notice, and payment is taken
+            on collection.
           </p>
         </div>
         <div className="order__grid" data-reveal="stagger">
@@ -27,27 +28,29 @@ export default function Order() {
             <ul className="order__notes" data-reveal="stagger">
               <li className="order__note">
                 <b className="order__note-label">Notice</b>
-                <span className="order__note-text">48 hours for any cake on this page.</span>
+                <span className="order__note-text">Just 48 hours for any cake on this page.</span>
               </li>
               <li className="order__note">
                 <b className="order__note-label">Collection</b>
-                <span className="order__note-text">From the counter on Fossgate, any time we’re open.</span>
+                <span className="order__note-text">From our counter on Fossgate, whenever we’re open.</span>
               </li>
               <li className="order__note">
                 <b className="order__note-label">Payment</b>
-                <span className="order__note-text">Card or cash when you collect.</span>
+                <span className="order__note-text">Card or cash, when you collect.</span>
               </li>
               <li className="order__note">
                 <b className="order__note-label">Allergies</b>
                 <span className="order__note-text">
-                  All our cakes are made in a kitchen that handles nuts, gluten, eggs and dairy.
+                  Our kitchen also works with nuts, gluten, eggs and dairy, so do tell us about any allergies
+                  and we’ll gladly advise.
                 </span>
               </li>
               <li className="order__note">
                 <b className="order__note-label">Weddings</b>
                 <span className="order__note-text">
                   For tiered and wedding cakes, call <a href={CAFE.mobileHref}>{CAFE.mobile}</a> or email{' '}
-                  <a href={'mailto:' + CAFE.email}>{CAFE.email}</a>. We need at least a month’s notice.
+                  <a href={'mailto:' + CAFE.email}>{CAFE.email}</a>. We kindly ask for at least a month’s
+                  notice.
                 </span>
               </li>
             </ul>

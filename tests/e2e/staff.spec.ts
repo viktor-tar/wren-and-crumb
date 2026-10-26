@@ -30,9 +30,9 @@ test('staff confirm a new order, mark it ready and collected', async ({ page }) 
   expect(orders[0].status).toBe('collected');
   expect(mails.map((m) => m.subject)).toEqual([
     expect.stringMatching(/^New cake order/),
-    expect.stringMatching(/^We have your cake order/),
+    expect.stringMatching(/^Thank you for your cake order/),
     expect.stringMatching(/^Your cake is confirmed/),
-    'Your cake is ready to collect',
+    'Your cake is ready and waiting',
   ]);
 });
 

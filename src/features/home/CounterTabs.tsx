@@ -5,7 +5,7 @@ import type { Dish } from '@/data/menu';
 
 export type CounterTab = { id: string; label: string; note?: string; dishes: Dish[] };
 
-/** "On the counter today": Favourites first, then one tab per menu section. Arrow keys move between the tabs. */
+/** "Today’s temptations": Favourites first, then one tab per menu section. Arrow keys move between the tabs. */
 export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
   const [on, setOn] = useState(0);
   const [switched, setSwitched] = useState(false); // after the first change of tab, the new dishes animate in

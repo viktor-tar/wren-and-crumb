@@ -16,7 +16,7 @@ export default function Instagram() {
       <div className="wrap">
         <div className="section-head" data-reveal>
           <h2 id="insta-title" className="display h2">
-            Today’s bakes on Instagram
+            From our oven to your feed
           </h2>
           <a className="btn btn--line" href={insta} rel="noopener">
             Follow {CAFE.handle}

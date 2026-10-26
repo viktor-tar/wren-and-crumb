@@ -16,7 +16,8 @@ export default function Footer() {
               loading="lazy"
             />
             <p className="footer__about">
-              Bakery café on Fossgate, York. Cakes, pastries and coffee, baked here every morning since 2018.
+              An independent bakery café on historic Fossgate, York. Cakes, pastries and coffee, lovingly
+              baked from scratch every morning since 2018.
             </p>
             <div className="socials">
               {SOCIALS.map((s) => (

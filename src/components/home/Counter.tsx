@@ -12,21 +12,21 @@ export default function Counter() {
       <div className="wrap">
         <div className="section-head" data-reveal>
           <h2 id="counter-title" className="display h2">
-            On the counter today
+            Today’s temptations
           </h2>
           <p>
-            A few of our favourites. The cakes change with the seasons, so ask what came out of the oven this
-            morning.
+            A glimpse of what awaits beneath our glass domes. Our bakes follow the seasons, from summer
+            berries to autumn spice, so there’s always something new to discover.
           </p>
         </div>
         <CounterTabs tabs={tabs} />
         <div className="counter__foot" data-reveal>
           <p>
-            Breakfast is served until 11:30 and lunch from 11:30 until 15:00. Please tell us about any
-            allergies when you order.
+            Breakfast is served until 11:30 and lunch from 11:30 until 15:00. Do let us know about any
+            allergies, and we’ll gladly guide you.
           </p>
           <a className="btn btn--green" href="/menu">
-            See the full menu
+            Explore the full menu
             <BtnArrow />
           </a>
         </div>

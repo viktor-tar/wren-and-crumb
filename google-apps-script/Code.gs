@@ -734,25 +734,25 @@ function wcMailCustomer_(o, kind, S) {
   var first = wcEsc_(String(o.name).split(' ')[0].replace(/[^A-Za-zÀ-ɏ'\-]/g, '').substr(0, 30) || 'there');
   var when = wcWhen_(o), subject, title, lines;
   if (kind === 'received') {
-    subject = 'We have your cake order for ' + when;
-    title = 'We have your order';
-    lines = ['Hello ' + first + ',', 'Thank you for your order. It is not confirmed yet: we will check the kitchen diary and email you again, usually within a few hours.'];
+    subject = 'Thank you for your cake order for ' + when;
+    title = 'Your order is with us';
+    lines = ['Hello ' + first + ',', 'Thank you for choosing Wren & Crumb. Our bakers are looking over the cake diary and will send your confirmation shortly, usually within a few hours.'];
   } else if (kind === 'confirmed') {
     subject = 'Your cake is confirmed: ' + when;
     title = 'Your cake is confirmed';
-    lines = ['Hello ' + first + ',', 'Your cake is in the diary. Come to the counter on Fossgate at your collection time and we’ll have it boxed and ready. If your plans change, just reply to this email.'];
+    lines = ['Hello ' + first + ',', 'Wonderful news: your cake is in our diary. Simply call in at our counter on Fossgate at your collection time, and it will be beautifully boxed and waiting for you. Should your plans change, just reply to this email.'];
   } else if (kind === 'ready') {
-    subject = 'Your cake is ready to collect';
+    subject = 'Your cake is ready and waiting';
     title = 'Your cake is ready';
-    lines = ['Hello ' + first + ',', 'Your cake is boxed and waiting at the counter. See you at ' + o.time + '.'];
+    lines = ['Hello ' + first + ',', 'Your cake is boxed and waiting for you at the counter. We look forward to seeing you at ' + o.time + '.'];
   } else if (kind === 'declined') {
     subject = 'About your cake order for ' + when;
-    title = 'We can’t make this one';
-    lines = ['Hello ' + first + ',', 'We’re sorry: we can’t take this order for that day. Please try another day on our website, or reply to this email and we’ll help.'];
+    title = 'We’re so sorry';
+    lines = ['Hello ' + first + ',', 'Unfortunately our cake diary is already full for that day, so we’re unable to take this order. We’d love to bake for you on another date: simply choose a new day on our website, or reply to this email and we’ll gladly help.'];
   } else {
     subject = 'Your cake order for ' + when + ' has been cancelled';
     title = 'Your order has been cancelled';
-    lines = ['Hello ' + first + ',', 'This order has been cancelled. If that is not what you expected, reply to this email.'];
+    lines = ['Hello ' + first + ',', 'Your cake order has now been cancelled. If this comes as a surprise, simply reply to this email and we’ll gladly put things right.'];
   }
   var rows = wcRowsFor_(o);
   var text = lines.join('\n\n').replace(/<[^>]+>/g, '') + '\n\n' + rows.map(function (r) { return r[0] + ': ' + r[1]; }).join('\n') + '\n\n' + S.cafeName + ', Fossgate, York';

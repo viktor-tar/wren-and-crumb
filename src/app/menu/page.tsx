@@ -9,7 +9,7 @@ import '@/styles/pages.css';
 
 const title = 'Menu | Wren & Crumb, bakery café in York';
 const description =
-  'The Wren & Crumb menu with prices: cakes by the slice, traybakes, pastries, breakfast, lunch, coffee and tea, and bakes to take home.';
+  'Explore the Wren & Crumb menu: cakes by the slice, traybakes, pastries, breakfast, lunch, coffee and tea, all baked from scratch on Fossgate, York.';
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -33,8 +33,9 @@ export default function MenuPage() {
             <div>
               <h1 className="display page-hero__title">Our menu</h1>
               <p className="lead">
-                Cakes and pastries from this morning’s bake, breakfast until 11:30, lunch until 15:00, and
-                coffee and tea all day. Everything is made in our kitchen downstairs.
+                From buttery morning pastries to generous slices of layer cake, hearty brunches and seasonal
+                lunches, everything is baked and cooked from scratch in our kitchen downstairs. Breakfast
+                until 11:30, lunch until 15:00, and coffee and tea all day long.
               </p>
               <div className="page-hero__actions">
                 <a className="btn btn--green" href="/#order">
@@ -112,11 +113,11 @@ export default function MenuPage() {
             <div className="menu-close__grid" data-reveal="stagger">
               <div>
                 <h2 id="mclose-title" className="display menu-close__title">
-                  Want the whole cake?
+                  Have your cake and eat it too
                 </h2>
                 <p>
-                  Six of our cakes can be ordered whole, in two sizes, with a message piped on top. Order
-                  online with 48 hours’ notice and collect from the counter.
+                  Six of our best-loved cakes can be ordered whole, in two sizes, with your message piped on
+                  top by hand. Order online with 48 hours’ notice and collect from our counter.
                 </p>
               </div>
               <a className="btn btn--cream" href="/#order">
@@ -125,8 +126,8 @@ export default function MenuPage() {
               </a>
             </div>
             <p className="menu-close__allergy" data-reveal>
-              Our kitchen handles nuts, gluten, eggs, dairy and sesame. Please tell us about any allergies
-              when you order and we’ll help you choose. Prices include VAT.
+              Our kitchen handles nuts, gluten, eggs, dairy and sesame. Please let us know about any allergies
+              when you order, and we’ll gladly help you choose. All prices include VAT.
             </p>
           </div>
         </section>

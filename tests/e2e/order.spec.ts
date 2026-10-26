@@ -22,7 +22,7 @@ test('a customer orders a cake and both emails go out', async ({ page }) => {
   await expect(page.locator('.order-form__summary')).toContainText('£42');
   await page.getByRole('button', { name: 'Send my order' }).click();
 
-  await expect(page.locator('.order-form--done')).toContainText('Thank you, we have your order');
+  await expect(page.locator('.order-form--done')).toContainText('Thank you, your order is with us');
   await expect(page.locator('.order-form__receipt')).toContainText('8 inch Carrot Cake');
   const { orders, mails } = await backend();
   expect(orders).toHaveLength(1);
@@ -33,10 +33,10 @@ test('a customer orders a cake and both emails go out', async ({ page }) => {
 test('missing details are pointed out one at a time, in order', async ({ page }) => {
   await page.goto('/#order');
   await page.getByRole('button', { name: 'Send my order' }).click();
-  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Choose a cake.');
+  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Please choose your cake.');
   await page.locator('label.choice--cake', { hasText: 'Lemon Drizzle' }).click();
   await page.getByRole('button', { name: 'Send my order' }).click();
-  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Choose a size.');
+  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Please choose a size.');
 });
 
 test('a collection time that is full cannot be chosen', async ({ page }) => {
@@ -86,7 +86,7 @@ test('a day that is too soon says so', async ({ page }) => {
   const tomorrow = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
   await page.goto('/#order');
   await page.fill('input[name=date]', tomorrow);
-  await expect(page.locator('#date-hint')).toContainText('is too soon: cakes need 48 hours’ notice');
+  await expect(page.locator('#date-hint')).toContainText('is a little too soon: we need 48 hours');
 });
 
 test('the sheet refuses orders without 48 hours’ notice', async () => {

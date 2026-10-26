@@ -3,11 +3,11 @@ import { CAFE } from '@/lib/site';
 import { BtnArrow, Check } from '../site/icons';
 
 const GOOD = [
-  'No need to book. Tables are first come, first served.',
-  'Courtyard seating from April to October.',
-  'Dogs on a lead are welcome inside and in the courtyard.',
+  'No need to book: simply pop in, and we’ll find you a table.',
+  'Our courtyard is open from April to October.',
+  'Well-behaved dogs on a lead are welcome inside and out.',
   'Step-free entrance and a ground-floor toilet.',
-  'The nearest car park is Foss Bank, about ten minutes’ walk away.',
+  'Foss Bank car park is a gentle ten-minute walk away.',
 ];
 
 export default function Visit() {
@@ -16,7 +16,7 @@ export default function Visit() {
       <div className="wrap visit__grid">
         <div data-reveal="stagger">
           <h2 id="visit-title" className="display h2">
-            Visit us
+            Come and find us
           </h2>
           <address className="visit__address">
             Wren &amp; Crumb
@@ -24,8 +24,9 @@ export default function Visit() {
             {CAFE.street}, {CAFE.town} {CAFE.postcode}
           </address>
           <p className="visit__where">
-            In the city centre, a few doors from Foss Bridge and the Merchant Adventurers’ Hall. About ten
-            minutes’ walk from York Minster and twenty from the station.
+            Nestled among the old buildings of Fossgate, a stone’s throw from Foss Bridge and the medieval
+            Merchant Adventurers’ Hall. Just a ten-minute stroll from York Minster, and twenty from the
+            station.
           </p>
           <HoursTable />
           <div className="visit__good">
@@ -71,7 +72,7 @@ export default function Visit() {
                 style={{ objectPosition: '40% 55%' }}
               />
             </div>
-            <figcaption>The courtyard, where the wrens nest every spring.</figcaption>
+            <figcaption>Our courtyard, where the wrens return to nest each spring.</figcaption>
           </figure>
         </div>
       </div>

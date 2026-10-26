@@ -4,25 +4,26 @@ export default function Welcome() {
       <div className="wrap welcome__grid">
         <div className="welcome__text" data-reveal="stagger">
           <h2 id="welcome-title" className="display h2">
-            Baked downstairs, served upstairs.
+            Baked from scratch, served with heart.
           </h2>
           <p className="lead">
-            Wren &amp; Crumb started as a Saturday cake stall on Shambles Market. Since 2018 we’ve been baking
-            in a Georgian shop on Fossgate, a few doors from Foss Bridge.
+            What began as a humble Saturday stall on Shambles Market has grown into a much-loved corner of
+            Fossgate. Since 2018, a Georgian shopfront a few doors from Foss Bridge has been home to Wren
+            &amp; Crumb.
           </p>
           <p>
-            Our bakers start at five, so by the time we open there are layer cakes on the counter, trays of
-            croissants and sausage rolls warm from the oven. We make everything ourselves, from the jam in the
-            Victoria sponge to the rough puff on the sausage rolls.
+            Long before the city stirs, our ovens are warm and our bakers are hard at work. Layer cakes are
+            filled and finished by hand, croissants are rolled and proved with patience, and every jam, curd
+            and crumb is made in our own kitchen. Nothing comes from a packet, and nothing is ever rushed.
           </p>
           <ul className="welcome__facts" aria-label="Good to know">
             <li>Eat in or take away</li>
-            <li>28 seats and a courtyard</li>
-            <li>Vegan and gluten-free bakes daily</li>
-            <li>Dogs welcome</li>
+            <li>28 seats &amp; a sunny courtyard</li>
+            <li>Vegan and gluten-free treats daily</li>
+            <li>Four-legged friends welcome</li>
           </ul>
           <a className="link" href="/about">
-            Read our story
+            Discover our story
           </a>
         </div>
         <div className="welcome__photos" data-reveal>

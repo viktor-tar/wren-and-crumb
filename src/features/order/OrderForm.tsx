@@ -25,7 +25,8 @@ import { addDays, fromMin, longDate, londonToday, toMin, weekday } from '@/lib/d
 import { CAFE, HOURS } from '@/lib/site';
 import { BtnArrow, Check } from '@/components/site/icons';
 
-const OFFLINE = 'We couldn’t reach our order book. Check your connection and try again, or call us.';
+const OFFLINE =
+  'Our order book is taking a little longer than usual. Please try again in a moment, or give us a ring and we’ll gladly take your order by phone.';
 const NOTICE_DAYS = 2;
 
 type Field = 'cake' | 'size' | 'date' | 'time' | 'message' | 'name' | 'phone' | 'email';
@@ -119,27 +120,30 @@ export default function OrderForm() {
   };
 
   const schema = z.object({
-    cake: z.string().min(1, 'Choose a cake.'),
-    size: z.string().min(1, 'Choose a size.'),
+    cake: z.string().min(1, 'Please choose your cake.'),
+    size: z.string().min(1, 'Please choose a size.'),
     date: z
       .string()
-      .min(1, 'Choose a collection day.')
-      .refine((d) => d >= earliest, 'Cakes need 48 hours’ notice. Please choose a later day.')
-      .refine((d) => !latest || d <= latest, 'We take cake orders up to two months ahead.'),
-    time: z.string().min(1, 'Choose a collection time.'),
+      .min(1, 'Please choose a day to collect your cake.')
+      .refine(
+        (d) => d >= earliest,
+        'We need 48 hours to bake your cake to perfection, so please choose a later day.',
+      )
+      .refine((d) => !latest || d <= latest, 'We take cake orders up to two months in advance.'),
+    time: z.string().min(1, 'Please choose a collection time.'),
     message: z.string().max(maxMessage, `The message can be up to ${maxMessage} characters.`),
-    name: z.string().trim().min(2, 'Add your name.'),
+    name: z.string().trim().min(2, 'Please add your name.'),
     phone: z
       .string()
       .trim()
       .refine(
         (p) => p.replace(/\D/g, '').length >= 7 && !/[^+()\d\s.\-]/.test(p),
-        'Add a phone number in case we need to reach you.',
+        'Please add a phone number, just in case we need to reach you.',
       ),
     email: z
       .string()
       .trim()
-      .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Add an email address so we can confirm your order.'),
+      .regex(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/, 'Please add your email, so we can send your confirmation.'),
   });
   const ORDER: Field[] = ['cake', 'size', 'date', 'time', 'message', 'name', 'phone', 'email'];
 
@@ -231,11 +235,11 @@ export default function OrderForm() {
         <div className="order-form__done-mark">
           <Check />
         </div>
-        <h3 className="display">Thank you, we have your order</h3>
+        <h3 className="display">Thank you, your order is with us</h3>
         <p>
           {done.emailed
-            ? `We’ve sent the details to ${f.email}. Your cake isn’t confirmed yet: we’ll check the kitchen diary and email you again, usually within a few hours.`
-            : `Your cake isn’t confirmed yet: we’ll check the kitchen diary and be in touch, usually within a few hours. If you don’t hear from us, call ${CAFE.phone}.`}
+            ? `We’ve sent the details to ${f.email}. Our bakers will look over the cake diary and send your confirmation shortly, usually within a few hours.`
+            : `Our bakers will look over the cake diary and be in touch shortly, usually within a few hours. Any questions in the meantime, just give us a ring on ${CAFE.phone}.`}
         </p>
         <dl className="order-form__receipt">
           <dt>Reference</dt>
@@ -350,7 +354,7 @@ export default function OrderForm() {
                     <b className="choice__name">{s.label}</b>
                     <small className="choice__note">{s.serves}</small>
                   </span>
-                  <em className="choice__price">{p ? pounds(p) : cake ? 'Not available' : ''}</em>
+                  <em className="choice__price">{p ? pounds(p) : cake ? 'Not in this size' : ''}</em>
                 </label>
               );
             })}
@@ -426,22 +430,24 @@ export default function OrderForm() {
           </p>
           <p className="order-form__hint" id="date-hint">
             {closed
-              ? 'We’re closed that day. Please choose another.'
+              ? 'Our doors are closed that day. Please choose another, and we’ll be glad to bake for you.'
               : dayFull
-                ? 'We’re fully booked for cakes that day. Please choose another.'
+                ? 'Our cake diary is full for that day. Please choose another date.'
                 : f.date && earliest && f.date < earliest
                   ? longDate(f.date) +
-                    ' is too soon: cakes need 48 hours’ notice. The earliest day is ' +
+                    ' is a little too soon: we need 48 hours to bake your cake to perfection. The earliest day is ' +
                     longDate(earliest) +
                     '.'
                   : f.date
                     ? longDate(f.date) +
                       (slots.some((s) => s.state === 'late')
-                        ? '. Times that are crossed out are full or too soon.'
-                        : '. Times that are crossed out are already full.')
+                        ? '. Crossed-out times are already spoken for or a little too soon.'
+                        : '. Crossed-out times are already spoken for.')
                     : earliest
-                      ? 'Cakes need 48 hours’ notice. The earliest day is ' + longDate(earliest) + '.'
-                      : 'Cakes need 48 hours’ notice.'}
+                      ? 'We need 48 hours to bake your cake to perfection. The earliest day is ' +
+                        longDate(earliest) +
+                        '.'
+                      : 'We need 48 hours to bake your cake to perfection.'}
           </p>
         </div>
       </fieldset>
@@ -581,7 +587,7 @@ export default function OrderForm() {
           {sending ? 'Sending…' : 'Send my order'}
           <BtnArrow />
         </button>
-        <p>We’ll email you to confirm, usually within a few hours. Nothing is charged online.</p>
+        <p>We’ll email your confirmation, usually within a few hours. There’s nothing to pay online.</p>
       </div>
       <p className="order-form__error" role="alert" data-preview={preview || undefined}>
         {bad?.field === 'form' ? bad.message : ''}

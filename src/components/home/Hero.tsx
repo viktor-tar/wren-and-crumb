@@ -21,11 +21,12 @@ export default function Hero() {
           <div className="wrap hero__grid">
             <div>
               <h1 id="hero-title" className="display hero__title">
-                Homemade cakes, fresh bakes and good coffee.
+                Where every crumb is baked with care.
               </h1>
               <p className="hero__lead">
-                A bakery café on Fossgate in York. Everything on our counter is baked here the same morning.
-                Sit in with a slice, take a box home, or order a whole cake for your celebration.
+                Tucked away on one of York’s oldest streets, our little bakery café wakes each morning to the
+                scent of warm butter, fresh coffee and cakes still cooling from the oven. Linger over a slice,
+                take a treat home, or let us bake the centrepiece of your next celebration.
               </p>
               <div className="hero__actions">
                 <a className="btn btn--cream" href="#order">
@@ -52,7 +53,7 @@ export default function Hero() {
               </div>
               <div>
                 <dt>Tables</dt>
-                <dd>No booking needed</dd>
+                <dd>Walk-ins always welcome</dd>
               </div>
             </dl>
           </div>
