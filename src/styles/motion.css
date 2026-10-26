@@ -1,0 +1,218 @@
+/* Wren & Crumb: motion. Calm and quick, the way a bakery should feel.
+ *
+ * - Only transform and opacity move, so nothing triggers layout.
+ * - Everything sits inside prefers-reduced-motion: no-preference; base.css also shortens any motion to nothing.
+ * - Scroll reveals are switched on by Reveal.tsx (data-reveal-state), so without JavaScript the page is simply shown.
+ * - Parallax uses CSS scroll-driven animations where the browser has them; elsewhere the photos just stay put.
+ */
+
+:root {
+  --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- scroll reveals ---------- */
+  [data-reveal][data-reveal-state='out'] {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  [data-reveal][data-reveal-state='in'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.9s var(--ease-soft),
+      transform 1.1s var(--ease-soft);
+  }
+
+  /* lists and grids: the children arrive one after another */
+  [data-reveal='stagger'][data-reveal-state] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal='stagger'][data-reveal-state='out'] > * {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  [data-reveal='stagger'][data-reveal-state='in'] > * {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s var(--ease-soft),
+      transform 1s var(--ease-soft);
+    transition-delay: calc(var(--i, 0) * 75ms);
+  }
+
+  /* photo frames: the frame fades in while the photo settles from a slight zoom */
+  [data-reveal='photo'][data-reveal-state='out'] {
+    transform: none;
+  }
+  [data-reveal='photo'][data-reveal-state='out'] img {
+    transform: scale(1.12);
+  }
+  [data-reveal='photo'][data-reveal-state='in'] {
+    transition: opacity 1.1s var(--ease-soft);
+  }
+  [data-reveal='photo'][data-reveal-state='in'] img {
+    transform: none;
+    transition: transform 1.6s var(--ease-soft);
+  }
+
+  /* ---------- entrances on load (no JavaScript involved) ---------- */
+  /* the headings only rise, they never start invisible, so the first paint is not delayed */
+  .hero__title,
+  .page-hero__title,
+  .not-found h1 {
+    animation: wc-rise-in 1.1s var(--ease-soft) both;
+  }
+  .hero__lead,
+  .page-hero .lead {
+    animation: wc-fade-up 1s var(--ease-soft) 0.12s both;
+  }
+  .hero__actions,
+  .page-hero__actions,
+  .not-found__links {
+    animation: wc-fade-up 1s var(--ease-soft) 0.24s both;
+  }
+  .hero__info {
+    animation: wc-fade-up 1s var(--ease-soft) 0.36s both;
+  }
+  .page-hero__fig,
+  .not-found__fig {
+    animation: wc-arch-in 1.3s var(--ease-soft) 0.1s both;
+  }
+  .header {
+    animation: wc-fade 0.8s ease 0.1s both;
+  }
+
+  /* ---------- a menu tab that was just chosen ---------- */
+  .counter__grid[data-switched] > li {
+    animation: wc-fade-up 0.55s var(--ease-soft) both;
+    animation-delay: calc(var(--i, 0) * 45ms);
+  }
+  .counter__note[data-switched] {
+    animation: wc-fade 0.4s ease both;
+  }
+
+  /* ---------- hover and press (pointer devices only) ---------- */
+  @media (hover: hover) {
+    :root .counter__grid .dish {
+      transition: transform 0.45s var(--ease-soft);
+    }
+    :root .counter__grid .dish:hover {
+      transform: translateY(-5px);
+    }
+    :root .counter__grid .dish__img {
+      transition:
+        box-shadow 0.45s var(--ease-soft),
+        filter 0.45s var(--ease-soft);
+    }
+    :root .counter__grid .dish:hover .dish__img {
+      box-shadow: 0 18px 34px -18px rgba(28, 37, 27, 0.45);
+      filter: saturate(1.08);
+    }
+    :root .menu-section__img {
+      transition: transform 0.5s var(--ease-soft);
+    }
+    :root .menu-section__item:hover .menu-section__img {
+      transform: rotate(-2deg) scale(1.04);
+    }
+    :root .choice {
+      transition:
+        border-color 0.2s,
+        box-shadow 0.2s,
+        background-color 0.2s,
+        transform 0.35s var(--ease-soft);
+    }
+    :root .choice:hover {
+      transform: translateY(-3px);
+    }
+    :root .insta__grid img,
+    :root .team__img img,
+    :root .visit__pic img,
+    :root .story__fig img {
+      transition: transform 0.9s var(--ease-soft);
+    }
+    :root .insta__grid a:hover img {
+      transform: scale(1.07);
+    }
+    :root .team__img:hover img {
+      transform: scale(1.05);
+    }
+    :root .deal__pics img {
+      transition: transform 0.6s var(--ease-soft);
+    }
+    :root .deal__pics:hover img:first-child {
+      transform: translateX(-10px) rotate(-6deg);
+    }
+    :root .deal__pics:hover img + img {
+      transform: translateX(10px) rotate(6deg);
+    }
+    :root .order-form__slot:not([disabled]) {
+      transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        color 0.2s,
+        transform 0.3s var(--ease-soft);
+    }
+    :root .order-form__slot:not([disabled]):hover {
+      transform: translateY(-2px);
+    }
+  }
+  :root .btn:active,
+  :root .order-form__slot:active,
+  :root .choice:active {
+    transform: scale(0.97);
+    transition-duration: 0.1s;
+  }
+
+  /* ---------- parallax: photos drift a little as they pass ---------- */
+  @supports (animation-timeline: view()) {
+    [data-parallax] img {
+      animation: wc-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+    [data-parallax='slow'] img {
+      animation-name: wc-drift-slow;
+    }
+  }
+}
+
+@keyframes wc-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes wc-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+}
+@keyframes wc-rise-in {
+  from {
+    transform: translate3d(0, 34px, 0);
+  }
+}
+/* the page photo is often the largest thing on screen: it moves in but is never invisible, so first paint is not delayed */
+@keyframes wc-arch-in {
+  from {
+    transform: translate3d(0, 30px, 0) scale(0.97);
+  }
+}
+@keyframes wc-drift {
+  from {
+    transform: translate3d(0, -6%, 0) scale(1.14);
+  }
+  to {
+    transform: translate3d(0, 6%, 0) scale(1.14);
+  }
+}
+@keyframes wc-drift-slow {
+  from {
+    transform: translate3d(0, -3%, 0) scale(1.08);
+  }
+  to {
+    transform: translate3d(0, 3%, 0) scale(1.08);
+  }
+}

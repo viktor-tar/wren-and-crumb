@@ -10,7 +10,7 @@ export default function Counter() {
   return (
     <section className="counter" id="menu" aria-labelledby="counter-title">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 id="counter-title" className="display h2">
             On the counter today
           </h2>
@@ -20,7 +20,7 @@ export default function Counter() {
           </p>
         </div>
         <CounterTabs tabs={tabs} />
-        <div className="counter__foot">
+        <div className="counter__foot" data-reveal>
           <p>
             Breakfast is served until 11:30 and lunch from 11:30 until 15:00. Please tell us about any
             allergies when you order.

@@ -14,7 +14,7 @@ export default function Visit() {
   return (
     <section className="visit" id="visit" aria-labelledby="visit-title">
       <div className="wrap visit__grid">
-        <div>
+        <div data-reveal="stagger">
           <h2 id="visit-title" className="display h2">
             Visit us
           </h2>
@@ -49,9 +49,9 @@ export default function Visit() {
             </a>
           </div>
         </div>
-        <div className="visit__pics">
+        <div className="visit__pics" data-reveal="stagger">
           <figure>
-            <div className="visit__pic visit__pic--a">
+            <div className="visit__pic visit__pic--a" data-parallax>
               <img
                 src="/images/afternoon-tea.webp"
                 srcSet="/images/afternoon-tea-800.webp 800w, /images/afternoon-tea.webp 1400w"
@@ -63,7 +63,7 @@ export default function Visit() {
             </div>
           </figure>
           <figure>
-            <div className="visit__pic visit__pic--b">
+            <div className="visit__pic visit__pic--b" data-parallax="slow">
               <img
                 src="/images/wren-in-ivy-800.webp"
                 alt="A wren in the ivy by the back door to the courtyard"

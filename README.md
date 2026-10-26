@@ -24,6 +24,9 @@ its team, phone numbers (Ofcom drama numbers), email address and social media ac
 ### Website
 
 - A hero film that plays as you scroll: the camera walks through the gate and up to the shopfront at dusk.
+- Calm motion throughout: sections and grids rise in as they scroll into view, photos drift with CSS scroll-driven
+  animations, the hero text arrives on load, and dishes, cakes and photos respond to hover. Nothing is hidden without
+  JavaScript, nothing above the fold waits for a script, and visitors who prefer reduced motion get a still page.
 - "On the counter today": favourites chosen by staff, then every part of the menu in tabs, with prices.
 - A full menu page with seven sections and sticky section tabs, and an "Our story" page with the team, how to get
   here and a map.

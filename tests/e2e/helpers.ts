@@ -20,9 +20,14 @@ export async function api<T = Record<string, unknown>>(body: Record<string, unkn
   return json as T;
 }
 
-/** The first day the sheet takes cake orders for, as YYYY-MM-DD. */
+/**
+ * A day the sheet takes cake orders for, as YYYY-MM-DD: the day after the first one, so every collection time on it is
+ * past the 48 hours' notice whatever time of day the tests run (on the first day, the morning times can be too soon).
+ */
 export async function earliest(): Promise<string> {
-  return (await api<{ earliest: string }>({ action: 'config' })).earliest;
+  const first = (await api<{ earliest: string }>({ action: 'config' })).earliest;
+  const [y, m, d] = first.split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
 }
 
 /** A customer order made straight through the API, for staff tests to work with. */

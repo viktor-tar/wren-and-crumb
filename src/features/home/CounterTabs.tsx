@@ -8,8 +8,15 @@ export type CounterTab = { id: string; label: string; note?: string; dishes: Dis
 /** "On the counter today": Favourites first, then one tab per menu section. Arrow keys move between the tabs. */
 export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
   const [on, setOn] = useState(0);
+  const [switched, setSwitched] = useState(false); // after the first change of tab, the new dishes animate in
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = tabs[on];
+
+  function choose(i: number) {
+    if (i === on) return;
+    setOn(i);
+    setSwitched(true);
+  }
 
   function key(e: React.KeyboardEvent, i: number) {
     let n = -1;
@@ -19,13 +26,13 @@ export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
     if (e.key === 'End') n = tabs.length - 1;
     if (n < 0) return;
     e.preventDefault();
-    setOn(n);
+    choose(n);
     refs.current[n]?.focus();
   }
 
   return (
     <>
-      <div className="counter__tabs" role="tablist" aria-label="Menu sections">
+      <div className="counter__tabs" role="tablist" aria-label="Menu sections" data-reveal>
         {tabs.map((t, i) => (
           <button
             key={t.id}
@@ -39,7 +46,7 @@ export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
             aria-controls="counter-panel"
             tabIndex={i === on ? 0 : -1}
             className="counter__tab"
-            onClick={() => setOn(i)}
+            onClick={() => choose(i)}
             onKeyDown={(e) => key(e, i)}
           >
             {t.label}
@@ -47,10 +54,19 @@ export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
         ))}
       </div>
       <div id="counter-panel" role="tabpanel" aria-labelledby={'tab-' + tab.id}>
-        {tab.note && <p className="counter__note">{tab.note}</p>}
-        <ul className="counter__grid">
-          {tab.dishes.slice(0, 8).map((d) => (
-            <li key={d.name} className="dish">
+        {tab.note && (
+          <p key={'note-' + tab.id} className="counter__note" data-switched={switched || undefined}>
+            {tab.note}
+          </p>
+        )}
+        <ul
+          key={tab.id}
+          className="counter__grid"
+          data-reveal={switched ? undefined : 'stagger'}
+          data-switched={switched || undefined}
+        >
+          {tab.dishes.slice(0, 8).map((d, i) => (
+            <li key={d.name} className="dish" style={{ '--i': i } as React.CSSProperties}>
               <img className="dish__img" src={d.image} alt="" loading="lazy" width={400} height={400} />
               <div className="dish__top">
                 <h3 className="dish__name">{d.name}</h3>

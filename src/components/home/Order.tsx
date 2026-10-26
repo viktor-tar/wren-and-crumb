@@ -5,7 +5,7 @@ export default function Order() {
   return (
     <section className="order" id="order" aria-labelledby="order-title">
       <div className="wrap">
-        <div className="order__head">
+        <div className="order__head" data-reveal="stagger">
           <h2 id="order-title" className="display h2">
             Order a celebration cake
           </h2>
@@ -14,17 +14,17 @@ export default function Order() {
             hours’ notice, and you pay when you collect.
           </p>
         </div>
-        <div className="order__grid">
+        <div className="order__grid" data-reveal="stagger">
           <OrderForm />
           <aside className="order__side" aria-label="About cake orders">
-            <div className="order__fig">
+            <div className="order__fig" data-parallax="slow">
               <img
                 src="/images/piping-buttercream-800.webp"
                 alt="A baker piping buttercream onto a celebration cake"
                 loading="lazy"
               />
             </div>
-            <ul className="order__notes">
+            <ul className="order__notes" data-reveal="stagger">
               <li className="order__note">
                 <b className="order__note-label">Notice</b>
                 <span className="order__note-text">48 hours for any cake on this page.</span>

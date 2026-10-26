@@ -14,7 +14,7 @@ export default function Instagram() {
   return (
     <section className="insta" aria-labelledby="insta-title">
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 id="insta-title" className="display h2">
             Today’s bakes on Instagram
           </h2>
@@ -22,7 +22,7 @@ export default function Instagram() {
             Follow {CAFE.handle}
           </a>
         </div>
-        <ul className="insta__grid">
+        <ul className="insta__grid" data-reveal="stagger">
           {PICS.map(([src, alt]) => (
             <li key={src}>
               <a href={insta} rel="noopener" aria-label={alt + ', on Instagram'}>

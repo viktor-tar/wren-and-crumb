@@ -70,13 +70,13 @@ export default function MenuPage() {
           {sections.map((c) => (
             <section key={c.id} id={c.id} className="menu-section" aria-labelledby={c.id + '-title'}>
               <div className="wrap menu-section__grid">
-                <div className="menu-section__head">
+                <div className="menu-section__head" data-reveal>
                   <h2 id={c.id + '-title'} className="display menu-section__title">
                     {c.title}
                   </h2>
                   {c.note && <p className="menu-section__note">{c.note}</p>}
                 </div>
-                <ul className="menu-section__list">
+                <ul className="menu-section__list" data-reveal="stagger">
                   {c.dishes.map((d) => (
                     <li key={d.name} className="dish menu-section__item">
                       <img
@@ -109,7 +109,7 @@ export default function MenuPage() {
         </div>
         <section className="menu-close" aria-labelledby="mclose-title">
           <div className="wrap">
-            <div className="menu-close__grid">
+            <div className="menu-close__grid" data-reveal="stagger">
               <div>
                 <h2 id="mclose-title" className="display menu-close__title">
                   Want the whole cake?
@@ -124,7 +124,7 @@ export default function MenuPage() {
                 <BtnArrow />
               </a>
             </div>
-            <p className="menu-close__allergy">
+            <p className="menu-close__allergy" data-reveal>
               Our kitchen handles nuts, gluten, eggs, dairy and sesame. Please tell us about any allergies
               when you order and we’ll help you choose. Prices include VAT.
             </p>

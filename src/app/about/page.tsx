@@ -87,7 +87,7 @@ export default function AboutPage() {
         <section className="story" id="story" aria-label="Our story">
           <div className="wrap">
             <div className="story__row">
-              <figure className="story__fig">
+              <figure className="story__fig" data-reveal="photo">
                 <img
                   src="/images/market-stall.webp"
                   srcSet="/images/market-stall-800.webp 800w, /images/market-stall.webp 1400w"
@@ -96,7 +96,7 @@ export default function AboutPage() {
                   loading="lazy"
                 />
               </figure>
-              <div className="story__text">
+              <div className="story__text" data-reveal="stagger">
                 <p className="story__year">2015</p>
                 <h2 className="display story__title">A trestle table on Shambles Market</h2>
                 <p>
@@ -111,7 +111,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="story__row story__row--flip">
-              <figure className="story__fig arch">
+              <figure className="story__fig arch" data-reveal="photo">
                 <img
                   src="/images/hero-counter.webp"
                   srcSet="/images/hero-counter-800.webp 800w, /images/hero-counter.webp 1400w"
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   style={{ objectPosition: '50% 50%' }}
                 />
               </figure>
-              <div className="story__text">
+              <div className="story__text" data-reveal="stagger">
                 <p className="story__year">2018</p>
                 <h2 className="display story__title">A haberdasher’s shop on Fossgate</h2>
                 <p>
@@ -136,7 +136,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="story__row">
-              <figure className="story__fig">
+              <figure className="story__fig" data-reveal="photo">
                 <img
                   src="/images/wren-in-ivy.webp"
                   srcSet="/images/wren-in-ivy-800.webp 800w, /images/wren-in-ivy.webp 1400w"
@@ -146,7 +146,7 @@ export default function AboutPage() {
                   style={{ objectPosition: '35% 55%' }}
                 />
               </figure>
-              <div className="story__text">
+              <div className="story__text" data-reveal="stagger">
                 <p className="story__year">The name</p>
                 <h2 className="display story__title">The wrens came with the building</h2>
                 <p>
@@ -162,10 +162,10 @@ export default function AboutPage() {
 
         <section className="values" aria-labelledby="values-title">
           <div className="wrap">
-            <h2 id="values-title" className="display h2">
+            <h2 id="values-title" className="display h2" data-reveal>
               How we bake
             </h2>
-            <ul className="values__list">
+            <ul className="values__list" data-reveal="stagger">
               <li>
                 <h3>Baked here, every morning</h3>
                 <p>
@@ -193,13 +193,13 @@ export default function AboutPage() {
 
         <section className="team" aria-labelledby="team-title">
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head" data-reveal>
               <h2 id="team-title" className="display h2">
                 Who you’ll meet
               </h2>
               <p>The shop is small enough that you’ll see the same faces every time you come in.</p>
             </div>
-            <ul className="team__grid">
+            <ul className="team__grid" data-reveal="stagger">
               {TEAM.map((t) => (
                 <li key={t.name}>
                   <div className="team__img">
@@ -220,7 +220,7 @@ export default function AboutPage() {
         </section>
 
         <section className="find-us" id="visit" aria-labelledby="findus-title">
-          <div className="wrap find-us__grid">
+          <div className="wrap find-us__grid" data-reveal="stagger">
             <div>
               <h2 id="findus-title" className="display h2">
                 How to find us

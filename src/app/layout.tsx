@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import { OG_BASE, SITE_URL } from '@/lib/site';
 import Providers from './providers';
 import '@/styles/base.css';
+import '@/styles/motion.css';
+import Reveal from '@/components/site/Reveal';
 
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -35,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <Providers>{children}</Providers>
+        <Reveal />
       </body>
     </html>
   );

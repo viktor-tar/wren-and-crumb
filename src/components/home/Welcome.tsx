@@ -2,7 +2,7 @@ export default function Welcome() {
   return (
     <section className="welcome" id="welcome" aria-labelledby="welcome-title">
       <div className="wrap welcome__grid">
-        <div className="welcome__text">
+        <div className="welcome__text" data-reveal="stagger">
           <h2 id="welcome-title" className="display h2">
             Baked downstairs, served upstairs.
           </h2>
@@ -25,8 +25,8 @@ export default function Welcome() {
             Read our story
           </a>
         </div>
-        <div className="welcome__photos">
-          <div className="welcome__photo-a">
+        <div className="welcome__photos" data-reveal>
+          <div className="welcome__photo-a" data-parallax>
             <img
               src="/images/hero-counter.webp"
               srcSet="/images/hero-counter-800.webp 800w, /images/hero-counter.webp 1400w"
@@ -36,7 +36,7 @@ export default function Welcome() {
               style={{ objectPosition: '44% 50%' }}
             />
           </div>
-          <div className="welcome__photo-b">
+          <div className="welcome__photo-b" data-parallax="slow">
             <img
               src="/images/window-table-800.webp"
               alt="A slice of Victoria sponge and a pot of tea at a window table"
