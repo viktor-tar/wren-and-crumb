@@ -117,8 +117,23 @@ export default function HeroFilm() {
       for (let n = 0; n < 6 && next < FRAMES; n++, next++) load(next);
       if (next < FRAMES) setTimeout(queue, 60);
     }
-    if (document.readyState === 'complete') queue();
-    else window.addEventListener('load', queue, { once: true });
+    /* the other frames (several MB) wait until the visitor scrolls, or two seconds after the page has loaded,
+       so they never compete with the page's own photos and fonts on a slow phone connection */
+    let started = false;
+    let idle = 0;
+    function start() {
+      if (started || dead) return;
+      started = true;
+      window.removeEventListener('scroll', start);
+      clearTimeout(idle);
+      queue();
+    }
+    const afterLoad = () => {
+      idle = window.setTimeout(start, 2000);
+    };
+    window.addEventListener('scroll', start, { passive: true });
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, { once: true });
 
     size();
     update();
@@ -126,6 +141,9 @@ export default function HeroFilm() {
     window.addEventListener('resize', size);
     return () => {
       dead = true;
+      clearTimeout(idle);
+      window.removeEventListener('scroll', start);
+      window.removeEventListener('load', afterLoad);
       if (raf) cancelAnimationFrame(raf);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('resize', size);

@@ -160,7 +160,7 @@ export default function OrdersView(props: {
         <div className="staff__dates">
           <Btn
             text="‹"
-            cls="staff__btn--icon"
+            cls="staff-btn--icon"
             label="Previous day"
             onClick={() => D && setDate(addDays(D.date, -1))}
           />
@@ -173,7 +173,7 @@ export default function OrdersView(props: {
           />
           <Btn
             text="›"
-            cls="staff__btn--icon"
+            cls="staff-btn--icon"
             label="Next day"
             onClick={() => D && setDate(addDays(D.date, 1))}
           />
@@ -181,7 +181,7 @@ export default function OrdersView(props: {
         </div>
         <Btn
           text="New order"
-          cls="staff__btn--primary"
+          cls="staff-btn--primary"
           onClick={() => D && setForm({ order: null })}
           disabled={!D}
         />
@@ -194,7 +194,7 @@ export default function OrdersView(props: {
           </div>
         )}
         {!D ? (
-          <p className="staff__empty">{q.isFetching ? 'Opening the orders…' : 'Nothing loaded yet.'}</p>
+          <p className="staff-panel__empty">{q.isFetching ? 'Opening the orders…' : 'Nothing loaded yet.'}</p>
         ) : (
           <>
             <div className="staff__dayline">
@@ -213,7 +213,7 @@ export default function OrdersView(props: {
               </span>
             </div>
             <div
-              className="staff__sum"
+              className="staff__summary"
               style={loadingDay ? { opacity: 0.45 } : undefined}
               aria-busy={loadingDay}
             >
@@ -233,28 +233,28 @@ export default function OrdersView(props: {
               aria-busy={loadingDay}
             >
               <div style={{ display: 'grid', gap: 20 }}>
-                <section className="staff__panel" aria-label="New orders">
-                  <div className="staff__panel-head">
-                    <h2 className="staff__serif staff__panel-title">New orders</h2>
-                    <span className="staff__cap">Waiting for you to confirm or decline</span>
+                <section className="staff-panel" aria-label="New orders">
+                  <div className="staff-panel__head">
+                    <h2 className="staff__serif staff-panel__title">New orders</h2>
+                    <span className="staff-panel__cap">Waiting for you to confirm or decline</span>
                   </div>
                   {D.requests.length ? (
                     D.requests.map((o) => (
                       <Row key={o.id} o={o} on={o.id === sel} withDay onPick={() => pick(o.id, o.date)} />
                     ))
                   ) : (
-                    <p className="staff__empty">No new orders.</p>
+                    <p className="staff-panel__empty">No new orders.</p>
                   )}
                 </section>
-                <section className="staff__panel" aria-label="Orders for this day">
-                  <div className="staff__panel-head">
-                    <h2 className="staff__serif staff__panel-title">Collections</h2>
+                <section className="staff-panel" aria-label="Orders for this day">
+                  <div className="staff-panel__head">
+                    <h2 className="staff__serif staff-panel__title">Collections</h2>
                     <div className="staff__filters" role="group" aria-label="Show">
                       {FILTERS.map(([k, label]) => (
                         <button
                           key={k}
                           type="button"
-                          className="staff__chip"
+                          className="staff-chip"
                           aria-pressed={filter === k}
                           onClick={() => setFilter(k)}
                         >
@@ -266,7 +266,7 @@ export default function OrdersView(props: {
                   {shown.length ? (
                     shown.map((o) => <Row key={o.id} o={o} on={o.id === sel} onPick={() => pick(o.id)} />)
                   ) : (
-                    <p className="staff__empty">
+                    <p className="staff-panel__empty">
                       {loadingDay
                         ? 'Opening this day…'
                         : D.orders.length
@@ -277,9 +277,9 @@ export default function OrdersView(props: {
                 </section>
               </div>
               <div style={{ display: 'grid', gap: 20 }}>
-                <section className="staff__panel" aria-label="Selected order" ref={cardRef}>
-                  <div className="staff__panel-head">
-                    <h2 className="staff__serif staff__panel-title">Order</h2>
+                <section className="staff-panel" aria-label="Selected order" ref={cardRef}>
+                  <div className="staff-panel__head">
+                    <h2 className="staff__serif staff-panel__title">Order</h2>
                   </div>
                   {current ? (
                     <Card
@@ -294,25 +294,25 @@ export default function OrdersView(props: {
                       onEdit={() => setForm({ order: current })}
                     />
                   ) : (
-                    <p className="staff__empty">Choose an order to see it here.</p>
+                    <p className="staff-panel__empty">Choose an order to see it here.</p>
                   )}
                 </section>
-                <section className="staff__panel" aria-label="To bake">
-                  <div className="staff__panel-head">
-                    <h2 className="staff__serif staff__panel-title">To bake for this day</h2>
-                    <span className="staff__cap">Waiting and confirmed orders</span>
+                <section className="staff-panel" aria-label="To bake">
+                  <div className="staff-panel__head">
+                    <h2 className="staff__serif staff-panel__title">To bake for this day</h2>
+                    <span className="staff-panel__cap">Waiting and confirmed orders</span>
                   </div>
                   {bake.length ? (
-                    <div className="staff__bake">
+                    <div className="staff-bake">
                       {bake.map(([k, n]) => (
-                        <div key={k} className="staff__bake-row">
+                        <div key={k} className="staff-bake__row">
                           <span>{k}</span>
                           <b>× {n}</b>
                         </div>
                       ))}
                     </div>
                   ) : (
-                    <p className="staff__empty">
+                    <p className="staff-panel__empty">
                       {loadingDay ? 'Opening this day…' : 'Nothing to bake for this day.'}
                     </p>
                   )}
@@ -343,9 +343,9 @@ export default function OrdersView(props: {
 
 function Tile({ n, l, alert }: { n: number | string; l: string; alert?: boolean }) {
   return (
-    <div className={'staff__tile' + (alert ? ' staff__tile--alert' : '')}>
-      <div className="staff__tile-n staff__serif">{n}</div>
-      <div className="staff__tile-l">{l}</div>
+    <div className={'staff-tile' + (alert ? ' staff-tile--alert' : '')}>
+      <div className="staff-tile__number staff__serif">{n}</div>
+      <div className="staff-tile__label">{l}</div>
     </div>
   );
 }
@@ -354,22 +354,22 @@ function Row({ o, on, onPick, withDay }: { o: Order; on: boolean; onPick: () => 
   return (
     <button
       type="button"
-      className={'staff__row' + (withDay ? ' staff__row--day' : '') + (on ? ' is-on' : '')}
+      className={'staff-row' + (withDay ? ' staff-row--day' : '') + (on ? ' is-on' : '')}
       onClick={onPick}
       aria-pressed={on}
     >
-      <span className="staff__row-time">
-        {withDay && <span className="staff__row-day">{shortDate(o.date)}</span>}
+      <span className="staff-row__time">
+        {withDay && <span className="staff-row__day">{shortDate(o.date)}</span>}
         {o.time}
       </span>
       <span>
-        <span className="staff__row-name">{o.name}</span>
-        <span className="staff__row-meta">
+        <span className="staff-row__name">{o.name}</span>
+        <span className="staff-row__meta">
           {o.size} {o.cake}
           {o.message ? ' · “' + o.message + '”' : ''}
         </span>
       </span>
-      <span className={'staff__pill staff__pill--' + o.status}>{STATUS[o.status] || o.status}</span>
+      <span className={'staff-pill staff-pill--' + o.status}>{STATUS[o.status] || o.status}</span>
     </button>
   );
 }
@@ -397,12 +397,12 @@ function Card(props: {
     ['Updated', stamp(o.updated) + (o.updatedBy ? ' by ' + o.updatedBy : '')],
   ];
   return (
-    <div className="staff__card">
-      <div className="staff__card-top">
-        <h3 className="staff__serif staff__card-name">{o.name}</h3>
-        <span className={'staff__pill staff__pill--' + o.status}>{STATUS[o.status] || o.status}</span>
+    <div className="staff-card">
+      <div className="staff-card__top">
+        <h3 className="staff__serif staff-card__name">{o.name}</h3>
+        <span className={'staff-pill staff-pill--' + o.status}>{STATUS[o.status] || o.status}</span>
       </div>
-      <dl className="staff__facts">
+      <dl className="staff-card__facts">
         {facts.map(([k, v]) => (
           <div key={k} style={{ display: 'contents' }}>
             <dt>{k}</dt>
@@ -411,23 +411,23 @@ function Card(props: {
         ))}
       </dl>
       {props.asking ? (
-        <div className="staff__confirm" role="alertdialog" aria-label="Are you sure?">
+        <div className="staff-card__confirm" role="alertdialog" aria-label="Are you sure?">
           <span>{props.asking[2]}</span>
           <Btn
             text="Yes"
-            cls="staff__btn--primary staff__btn--small"
+            cls="staff-btn--primary staff-btn--small"
             onClick={props.onConfirm}
             disabled={props.busy}
           />
-          <Btn text="No" cls="staff__btn--small" onClick={props.onCancelAsk} />
+          <Btn text="No" cls="staff-btn--small" onClick={props.onCancelAsk} />
         </div>
       ) : (
-        <div className="staff__actions">
+        <div className="staff-card__actions">
           {(MOVES[o.status] || []).map(([to, text, style, question]) => (
             <Btn
               key={to}
               text={text}
-              cls={style ? 'staff__btn--' + style : ''}
+              cls={style ? 'staff-btn--' + style : ''}
               disabled={props.busy}
               onClick={() => props.onMove(to, question)}
             />
@@ -559,7 +559,7 @@ function OrderDialog(props: {
   }
 
   const field = (label: string, input: React.ReactNode) => (
-    <label className="staff__field">
+    <label className="staff-field">
       {label}
       {input}
     </label>
@@ -567,16 +567,16 @@ function OrderDialog(props: {
   return (
     <dialog
       ref={dlg}
-      className="staff__dialog"
+      className="staff-dialog"
       aria-label={isNew ? 'New order' : 'Edit order'}
       onCancel={props.close}
     >
-      <form className="staff__dialog-form" noValidate onSubmit={submit}>
-        <h2 className="staff__serif staff__dialog-title">{isNew ? 'New order' : 'Edit order'}</h2>
+      <form className="staff-dialog__form" noValidate onSubmit={submit}>
+        <h2 className="staff__serif staff-dialog__title">{isNew ? 'New order' : 'Edit order'}</h2>
         <div className="staff__grid2">
           {field(
             'Cake',
-            <select className="staff__input" value={f.cake} onChange={set('cake')}>
+            <select className="staff-field__input" value={f.cake} onChange={set('cake')}>
               {D.cakes.map((c) => (
                 <option key={c.name} value={c.name}>
                   {c.name}
@@ -586,7 +586,7 @@ function OrderDialog(props: {
           )}
           {field(
             'Size',
-            <select className="staff__input" value={f.size} onChange={set('size')}>
+            <select className="staff-field__input" value={f.size} onChange={set('size')}>
               {D.sizes.map((s) => (
                 <option key={s.id} value={s.id} disabled={!cake?.prices[s.id]}>
                   {s.label}
@@ -599,17 +599,23 @@ function OrderDialog(props: {
         <div className="staff__grid2">
           {field(
             'Collection day',
-            <input className="staff__input" type="date" value={f.date} onChange={set('date')} />,
+            <input className="staff-field__input" type="date" value={f.date} onChange={set('date')} />,
           )}
           {field(
             'Time',
-            <input className="staff__input" type="time" step={900} value={f.time} onChange={set('time')} />,
+            <input
+              className="staff-field__input"
+              type="time"
+              step={900}
+              value={f.time}
+              onChange={set('time')}
+            />,
           )}
         </div>
         {field(
           'Message on the cake',
           <input
-            className="staff__input"
+            className="staff-field__input"
             value={f.message}
             onChange={set('message')}
             maxLength={D.settings.messageLength}
@@ -620,7 +626,7 @@ function OrderDialog(props: {
             'Name',
             <input
               ref={nameRef}
-              className="staff__input"
+              className="staff-field__input"
               value={f.name}
               onChange={set('name')}
               autoComplete="off"
@@ -629,7 +635,7 @@ function OrderDialog(props: {
           {field(
             'Phone',
             <input
-              className="staff__input"
+              className="staff-field__input"
               type="tel"
               value={f.phone}
               onChange={set('phone')}
@@ -640,7 +646,7 @@ function OrderDialog(props: {
         {field(
           'Email',
           <input
-            className="staff__input"
+            className="staff-field__input"
             type="email"
             value={f.email}
             onChange={set('email')}
@@ -649,10 +655,10 @@ function OrderDialog(props: {
         )}
         {field(
           'Notes',
-          <textarea className="staff__input" rows={2} value={f.notes} onChange={set('notes')} />,
+          <textarea className="staff-field__input" rows={2} value={f.notes} onChange={set('notes')} />,
         )}
         {isNew && (
-          <label className="staff__check">
+          <label className="staff-field__check">
             <input
               type="checkbox"
               checked={f.notify}
@@ -664,10 +670,10 @@ function OrderDialog(props: {
         <p className="staff__error" role="alert">
           {err}
         </p>
-        <div className="staff__dialog-foot">
+        <div className="staff-dialog__foot">
           <span className="staff__saving">{price ? 'Price: £' + price : ''}</span>
           <Btn text="Close" onClick={props.close} />
-          <button type="submit" className="staff__btn staff__btn--primary" disabled={saving}>
+          <button type="submit" className="staff-btn staff-btn--primary" disabled={saving}>
             {saving ? 'Saving…' : isNew ? 'Add order' : 'Save changes'}
           </button>
         </div>

@@ -24,26 +24,28 @@ export default function Order() {
                 loading="lazy"
               />
             </div>
-            <ul className="notes">
-              <li>
-                <b>Notice</b>
-                <span>48 hours for any cake on this page.</span>
+            <ul className="order__notes">
+              <li className="order__note">
+                <b className="order__note-label">Notice</b>
+                <span className="order__note-text">48 hours for any cake on this page.</span>
               </li>
-              <li>
-                <b>Collection</b>
-                <span>From the counter on Fossgate, any time we’re open.</span>
+              <li className="order__note">
+                <b className="order__note-label">Collection</b>
+                <span className="order__note-text">From the counter on Fossgate, any time we’re open.</span>
               </li>
-              <li>
-                <b>Payment</b>
-                <span>Card or cash when you collect.</span>
+              <li className="order__note">
+                <b className="order__note-label">Payment</b>
+                <span className="order__note-text">Card or cash when you collect.</span>
               </li>
-              <li>
-                <b>Allergies</b>
-                <span>All our cakes are made in a kitchen that handles nuts, gluten, eggs and dairy.</span>
+              <li className="order__note">
+                <b className="order__note-label">Allergies</b>
+                <span className="order__note-text">
+                  All our cakes are made in a kitchen that handles nuts, gluten, eggs and dairy.
+                </span>
               </li>
-              <li>
-                <b>Weddings</b>
-                <span>
+              <li className="order__note">
+                <b className="order__note-label">Weddings</b>
+                <span className="order__note-text">
                   For tiered and wedding cakes, call <a href={CAFE.mobileHref}>{CAFE.mobile}</a> or email{' '}
                   <a href={'mailto:' + CAFE.email}>{CAFE.email}</a>. We need at least a month’s notice.
                 </span>

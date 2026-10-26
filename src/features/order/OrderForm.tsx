@@ -40,7 +40,9 @@ function localSlots(date: string, earliest: string): Slot[] {
 }
 
 export default function OrderForm() {
-  const today = useMemo(() => londonToday(), []);
+  // today is only known in the visitor's browser: the page itself was built on another day
+  const [today, setToday] = useState('');
+  useEffect(() => setToday(londonToday()), []); // eslint-disable-line react-hooks/set-state-in-effect -- the date is only known in the browser
   const cfg = useQuery({
     queryKey: ['order-config'],
     queryFn: () => callApi({ action: 'config' }, configSchema, { offline: OFFLINE, timeoutMs: 20000 }),
@@ -62,8 +64,8 @@ export default function OrderForm() {
   );
   const sizeList = live?.sizes ?? builtSizes;
   const maxMessage = live?.messageLength ?? 30;
-  const earliest = live?.earliest || addDays(today, NOTICE_DAYS);
-  const latest = addDays(today, live?.maxDaysAhead ?? 60);
+  const earliest = live?.earliest || (today ? addDays(today, NOTICE_DAYS) : '');
+  const latest = today ? addDays(today, live?.maxDaysAhead ?? 60) : '';
 
   const [f, setF] = useState({
     cake: '',
@@ -123,7 +125,7 @@ export default function OrderForm() {
       .string()
       .min(1, 'Choose a collection day.')
       .refine((d) => d >= earliest, 'Cakes need 48 hours’ notice. Please choose a later day.')
-      .refine((d) => d <= latest, 'We take cake orders up to two months ahead.'),
+      .refine((d) => !latest || d <= latest, 'We take cake orders up to two months ahead.'),
     time: z.string().min(1, 'Choose a collection time.'),
     message: z.string().max(maxMessage, `The message can be up to ${maxMessage} characters.`),
     name: z.string().trim().min(2, 'Add your name.'),
@@ -225,8 +227,8 @@ export default function OrderForm() {
 
   if (done)
     return (
-      <div className="oform done" ref={doneRef} tabIndex={-1} role="status">
-        <div className="done__mark">
+      <div className="order-form order-form--done" ref={doneRef} tabIndex={-1} role="status">
+        <div className="order-form__done-mark">
           <Check />
         </div>
         <h3 className="display">Thank you, we have your order</h3>
@@ -235,7 +237,7 @@ export default function OrderForm() {
             ? `We’ve sent the details to ${f.email}. Your cake isn’t confirmed yet: we’ll check the kitchen diary and email you again, usually within a few hours.`
             : `Your cake isn’t confirmed yet: we’ll check the kitchen diary and be in touch, usually within a few hours. If you don’t hear from us, call ${CAFE.phone}.`}
         </p>
-        <dl className="done__ref">
+        <dl className="order-form__receipt">
           <dt>Reference</dt>
           <dd>{done.ref}</dd>
           <dt>Cake</dt>
@@ -264,17 +266,17 @@ export default function OrderForm() {
     );
 
   return (
-    <form className="oform" noValidate onSubmit={submit} aria-describedby="order-intro">
-      <fieldset className="ostep">
-        <legend className="ostep__title">
-          <span className="ostep__n" aria-hidden="true">
+    <form className="order-form" noValidate onSubmit={submit} aria-describedby="order-intro">
+      <fieldset className="order-form__step">
+        <legend className="order-form__step-title">
+          <span className="order-form__step-number" aria-hidden="true">
             1
           </span>
           Choose a cake
         </legend>
-        <div className="ostep__body">
+        <div className="order-form__step-body">
           <div
-            className="cakes"
+            className="order-form__cakes"
             role="radiogroup"
             aria-label="Cake"
             aria-describedby={errId('cake')}
@@ -283,8 +285,9 @@ export default function OrderForm() {
             }}
           >
             {cakeList.map((c) => (
-              <label key={c.name} className="choice cake">
+              <label key={c.name} className="choice choice--cake">
                 <input
+                  className="choice__input"
                   type="radio"
                   name="cake"
                   value={c.name}
@@ -292,34 +295,35 @@ export default function OrderForm() {
                   onChange={() => pickCake(c.name)}
                 />
                 <img
+                  className="choice__img"
                   src={c.image.replace(/\.webp$/, '-400.webp')}
                   alt=""
                   loading="lazy"
                   width={400}
                   height={300}
                 />
-                <b>{c.name}</b>
-                <small>from {pounds(Math.min(...Object.values(c.prices)))}</small>
+                <b className="choice__name">{c.name}</b>
+                <small className="choice__note">from {pounds(Math.min(...Object.values(c.prices)))}</small>
               </label>
             ))}
           </div>
-          <p className="ferror" id="err-cake" role="alert">
+          <p className="order-form__error" id="err-cake" role="alert">
             {err('cake')}
           </p>
-          {cake && <p className="hint">{cake.description}</p>}
+          {cake && <p className="order-form__hint">{cake.description}</p>}
         </div>
       </fieldset>
 
-      <fieldset className="ostep">
-        <legend className="ostep__title">
-          <span className="ostep__n" aria-hidden="true">
+      <fieldset className="order-form__step">
+        <legend className="order-form__step-title">
+          <span className="order-form__step-number" aria-hidden="true">
             2
           </span>
           Pick a size
         </legend>
-        <div className="ostep__body">
+        <div className="order-form__step-body">
           <div
-            className="sizes"
+            className="order-form__sizes"
             role="radiogroup"
             aria-label="Size"
             ref={(el) => {
@@ -329,8 +333,9 @@ export default function OrderForm() {
             {sizeList.map((s) => {
               const p = cake?.prices[s.id];
               return (
-                <label key={s.id} className="choice size">
+                <label key={s.id} className="choice choice--size">
                   <input
+                    className="choice__input"
                     type="radio"
                     name="size"
                     value={s.id}
@@ -342,51 +347,51 @@ export default function OrderForm() {
                     }}
                   />
                   <span>
-                    <b>{s.label}</b>
-                    <small>{s.serves}</small>
+                    <b className="choice__name">{s.label}</b>
+                    <small className="choice__note">{s.serves}</small>
                   </span>
-                  <em>{p ? pounds(p) : cake ? 'Not available' : ''}</em>
+                  <em className="choice__price">{p ? pounds(p) : cake ? 'Not available' : ''}</em>
                 </label>
               );
             })}
           </div>
-          <p className="ferror" role="alert">
+          <p className="order-form__error" role="alert">
             {err('size')}
           </p>
         </div>
       </fieldset>
 
-      <fieldset className="ostep">
-        <legend className="ostep__title">
-          <span className="ostep__n" aria-hidden="true">
+      <fieldset className="order-form__step">
+        <legend className="order-form__step-title">
+          <span className="order-form__step-number" aria-hidden="true">
             3
           </span>
           Choose a collection time
         </legend>
-        <div className="ostep__body">
+        <div className="order-form__step-body">
           <label className="field">
             <span className="field__label">Collection day</span>
             <input
               ref={(el) => {
                 refs.current.date = el;
               }}
-              className="input"
+              className="field__input"
               type="date"
               name="date"
-              min={earliest}
-              max={latest}
+              min={earliest || undefined}
+              max={latest || undefined}
               value={f.date}
               onChange={set('date')}
               aria-invalid={bad?.field === 'date' || undefined}
               aria-describedby="date-hint"
             />
           </label>
-          <p className="ferror" role="alert">
+          <p className="order-form__error" role="alert">
             {err('date')}
           </p>
           {f.date && (
             <div
-              className="slots"
+              className="order-form__slots"
               role="group"
               aria-label={'Collection times on ' + longDate(f.date)}
               ref={(el) => {
@@ -394,13 +399,13 @@ export default function OrderForm() {
               }}
             >
               {ORDER_API && slotsQ.isFetching && !slotsQ.data && (
-                <p className="hint">Checking the kitchen diary…</p>
+                <p className="order-form__hint">Checking the kitchen diary…</p>
               )}
               {slots.map((s) => (
                 <button
                   key={s.time}
                   type="button"
-                  className="slot"
+                  className="order-form__slot"
                   disabled={s.state !== 'free'}
                   aria-pressed={f.time === s.time}
                   aria-label={
@@ -416,15 +421,15 @@ export default function OrderForm() {
               ))}
             </div>
           )}
-          <p className="ferror" role="alert">
+          <p className="order-form__error" role="alert">
             {err('time')}
           </p>
-          <p className="hint" id="date-hint">
+          <p className="order-form__hint" id="date-hint">
             {closed
               ? 'We’re closed that day. Please choose another.'
               : dayFull
                 ? 'We’re fully booked for cakes that day. Please choose another.'
-                : f.date && f.date < earliest
+                : f.date && earliest && f.date < earliest
                   ? longDate(f.date) +
                     ' is too soon: cakes need 48 hours’ notice. The earliest day is ' +
                     longDate(earliest) +
@@ -434,27 +439,29 @@ export default function OrderForm() {
                       (slots.some((s) => s.state === 'late')
                         ? '. Times that are crossed out are full or too soon.'
                         : '. Times that are crossed out are already full.')
-                    : 'Cakes need 48 hours’ notice. The earliest day is ' + longDate(earliest) + '.'}
+                    : earliest
+                      ? 'Cakes need 48 hours’ notice. The earliest day is ' + longDate(earliest) + '.'
+                      : 'Cakes need 48 hours’ notice.'}
           </p>
         </div>
       </fieldset>
 
-      <fieldset className="ostep">
-        <legend className="ostep__title">
-          <span className="ostep__n" aria-hidden="true">
+      <fieldset className="order-form__step">
+        <legend className="order-form__step-title">
+          <span className="order-form__step-number" aria-hidden="true">
             4
           </span>
           Add a message
         </legend>
-        <div className="ostep__body">
+        <div className="order-form__step-body">
           <label className="field">
             <span className="field__label">Piped on top (optional)</span>
-            <span className="input-wrap">
+            <span className="field__control">
               <input
                 ref={(el) => {
                   refs.current.message = el;
                 }}
-                className="input"
+                className="field__input"
                 name="message"
                 value={f.message}
                 onChange={set('message')}
@@ -462,33 +469,33 @@ export default function OrderForm() {
                 placeholder="For example: Happy 30th, Sam"
                 aria-invalid={bad?.field === 'message' || undefined}
               />
-              <span className="input-count" aria-live="polite">
+              <span className="field__count" aria-live="polite">
                 {f.message.length} of {maxMessage}
               </span>
             </span>
           </label>
-          <p className="ferror" role="alert">
+          <p className="order-form__error" role="alert">
             {err('message')}
           </p>
         </div>
       </fieldset>
 
-      <fieldset className="ostep">
-        <legend className="ostep__title">
-          <span className="ostep__n" aria-hidden="true">
+      <fieldset className="order-form__step">
+        <legend className="order-form__step-title">
+          <span className="order-form__step-number" aria-hidden="true">
             5
           </span>
           Your details
         </legend>
-        <div className="ostep__body stack">
-          <div className="two">
+        <div className="order-form__step-body order-form__stack">
+          <div className="order-form__pair">
             <label className="field">
               <span className="field__label">Name</span>
               <input
                 ref={(el) => {
                   refs.current.name = el;
                 }}
-                className="input"
+                className="field__input"
                 name="name"
                 autoComplete="name"
                 value={f.name}
@@ -503,7 +510,7 @@ export default function OrderForm() {
                 ref={(el) => {
                   refs.current.phone = el;
                 }}
-                className="input"
+                className="field__input"
                 name="phone"
                 type="tel"
                 autoComplete="tel"
@@ -520,7 +527,7 @@ export default function OrderForm() {
               ref={(el) => {
                 refs.current.email = el;
               }}
-              className="input"
+              className="field__input"
               name="email"
               type="email"
               autoComplete="email"
@@ -530,13 +537,13 @@ export default function OrderForm() {
               aria-describedby={errId('email')}
             />
           </label>
-          <p className="ferror" role="alert" id={'err-' + (bad?.field ?? 'none')}>
+          <p className="order-form__error" role="alert" id={'err-' + (bad?.field ?? 'none')}>
             {bad && ['name', 'phone', 'email'].includes(bad.field) ? bad.message : ''}
           </p>
           <label className="field">
             <span className="field__label">Allergies or notes (optional)</span>
             <textarea
-              className="input"
+              className="field__input"
               name="notes"
               rows={2}
               maxLength={500}
@@ -545,7 +552,7 @@ export default function OrderForm() {
               placeholder="For example: no nuts on top, please"
             />
           </label>
-          <label className="trap" aria-hidden="true">
+          <label className="order-form__trap" aria-hidden="true">
             Leave this empty
             <input
               tabIndex={-1}
@@ -559,7 +566,7 @@ export default function OrderForm() {
       </fieldset>
 
       {cake && f.size && price !== undefined && (
-        <div className="summary" aria-live="polite">
+        <div className="order-form__summary" aria-live="polite">
           <p>
             {sizeLabel} {cake.name}
             {f.message.trim() ? ` with “${f.message.trim()}”` : ''}.
@@ -569,14 +576,14 @@ export default function OrderForm() {
           <strong>{pounds(price)}</strong>
         </div>
       )}
-      <div className="submit">
+      <div className="order-form__submit">
         <button type="submit" className="btn btn--raspberry" disabled={sending}>
           {sending ? 'Sending…' : 'Send my order'}
           <BtnArrow />
         </button>
         <p>We’ll email you to confirm, usually within a few hours. Nothing is charged online.</p>
       </div>
-      <p className="ferror" role="alert" data-preview={preview || undefined}>
+      <p className="order-form__error" role="alert" data-preview={preview || undefined}>
         {bad?.field === 'form' ? bad.message : ''}
       </p>
     </form>

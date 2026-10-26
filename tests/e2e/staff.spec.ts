@@ -7,24 +7,24 @@ test('a wrong password is refused', async ({ page }) => {
   await page.goto('/staff');
   await page.fill('#staff-user', 'staff');
   await page.fill('#staff-pass', 'wrong');
-  await page.click('.staff__login-form [type=submit]');
+  await page.click('.staff-login__form [type=submit]');
   await expect(page.locator('.staff__error')).toContainText('not right');
 });
 
 test('staff confirm a new order, mark it ready and collected', async ({ page }) => {
   await customerOrder('Emma Clarke', 'emma@example.com');
   await signIn(page);
-  const row = page.locator('section[aria-label="New orders"] .staff__row', { hasText: 'Emma Clarke' });
+  const row = page.locator('section[aria-label="New orders"] .staff-row', { hasText: 'Emma Clarke' });
   await row.click();
   const card = page.locator('section[aria-label="Selected order"]');
   await expect(card).toContainText('8 inch Victoria Sponge');
 
   await card.getByRole('button', { name: 'Confirm' }).click();
-  await expect(card.locator('.staff__pill')).toHaveText('Confirmed');
+  await expect(card.locator('.staff-pill')).toHaveText('Confirmed');
   await card.getByRole('button', { name: 'Cake is ready' }).click();
-  await expect(card.locator('.staff__pill')).toHaveText('Ready');
+  await expect(card.locator('.staff-pill')).toHaveText('Ready');
   await card.getByRole('button', { name: 'Collected', exact: true }).click();
-  await expect(card.locator('.staff__pill')).toHaveText('Collected');
+  await expect(card.locator('.staff-pill')).toHaveText('Collected');
 
   const { orders, mails } = await backend();
   expect(orders[0].status).toBe('collected');
@@ -39,11 +39,11 @@ test('staff confirm a new order, mark it ready and collected', async ({ page }) 
 test('declining asks first and emails the customer', async ({ page }) => {
   await customerOrder('Tom Hart', 'tom@example.com');
   await signIn(page);
-  await page.locator('section[aria-label="New orders"] .staff__row').first().click();
+  await page.locator('section[aria-label="New orders"] .staff-row').first().click();
   const card = page.locator('section[aria-label="Selected order"]');
   await card.getByRole('button', { name: 'Decline' }).click();
   await card.getByRole('button', { name: 'Yes' }).click();
-  await expect(card.locator('.staff__pill')).toHaveText('Declined');
+  await expect(card.locator('.staff-pill')).toHaveText('Declined');
   expect((await backend()).mails.at(-1)?.subject).toMatch(/^About your cake order/);
 });
 

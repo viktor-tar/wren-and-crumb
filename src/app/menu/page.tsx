@@ -57,10 +57,10 @@ export default function MenuPage() {
             </figure>
           </div>
         </section>
-        <nav className="mtabs" aria-label="Menu sections">
-          <div className="mtabs__inner">
+        <nav className="menu-tabs" aria-label="Menu sections">
+          <div className="menu-tabs__inner">
             {sections.map((c) => (
-              <a key={c.id} href={'#' + c.id} className="mtab">
+              <a key={c.id} href={'#' + c.id} className="menu-tabs__tab">
                 {c.title}
               </a>
             ))}
@@ -68,18 +68,26 @@ export default function MenuPage() {
         </nav>
         <div id="menu-list">
           {sections.map((c) => (
-            <section key={c.id} id={c.id} className="msection" aria-labelledby={c.id + '-title'}>
-              <div className="wrap msection__grid">
-                <div className="msection__head">
-                  <h2 id={c.id + '-title'} className="display msection__title">
+            <section key={c.id} id={c.id} className="menu-section" aria-labelledby={c.id + '-title'}>
+              <div className="wrap menu-section__grid">
+                <div className="menu-section__head">
+                  <h2 id={c.id + '-title'} className="display menu-section__title">
                     {c.title}
                   </h2>
-                  {c.note && <p className="msection__note">{c.note}</p>}
+                  {c.note && <p className="menu-section__note">{c.note}</p>}
                 </div>
-                <ul className="mlist">
+                <ul className="menu-section__list">
                   {c.dishes.map((d) => (
-                    <li key={d.name} className="mitem">
-                      <img src={d.image} alt="" loading="lazy" decoding="async" width={96} height={112} />
+                    <li key={d.name} className="dish menu-section__item">
+                      <img
+                        className="menu-section__img"
+                        src={d.image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        width={96}
+                        height={112}
+                      />
                       <div>
                         <div className="dish__top">
                           <h3 className="dish__name">{d.name}</h3>
@@ -99,11 +107,11 @@ export default function MenuPage() {
             </section>
           ))}
         </div>
-        <section className="mclose" aria-labelledby="mclose-title">
+        <section className="menu-close" aria-labelledby="mclose-title">
           <div className="wrap">
-            <div className="mclose__grid">
+            <div className="menu-close__grid">
               <div>
-                <h2 id="mclose-title" className="display mclose__title">
+                <h2 id="mclose-title" className="display menu-close__title">
                   Want the whole cake?
                 </h2>
                 <p>
@@ -116,7 +124,7 @@ export default function MenuPage() {
                 <BtnArrow />
               </a>
             </div>
-            <p className="mclose__allergy">
+            <p className="menu-close__allergy">
               Our kitchen handles nuts, gluten, eggs, dairy and sesame. Please tell us about any allergies
               when you order and we’ll help you choose. Prices include VAT.
             </p>

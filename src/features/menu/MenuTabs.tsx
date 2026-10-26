@@ -9,8 +9,8 @@ import { useEffect } from 'react';
  */
 export default function MenuTabs() {
   useEffect(() => {
-    const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.mtab'));
-    const bar = document.querySelector<HTMLElement>('.mtabs__inner');
+    const tabs = Array.from(document.querySelectorAll<HTMLAnchorElement>('.menu-tabs__tab'));
+    const bar = document.querySelector<HTMLElement>('.menu-tabs__inner');
     if (!tabs.length) return;
     const sections = tabs.map((t) =>
       document.getElementById((t.getAttribute('href') || '').split('#')[1] || ''),

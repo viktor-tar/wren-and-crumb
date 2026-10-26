@@ -193,7 +193,7 @@ export default function AboutPage() {
 
         <section className="team" aria-labelledby="team-title">
           <div className="wrap">
-            <div className="sec-head">
+            <div className="section-head">
               <h2 id="team-title" className="display h2">
                 Who you’ll meet
               </h2>
@@ -219,8 +219,8 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="findus" id="visit" aria-labelledby="findus-title">
-          <div className="wrap findus__grid">
+        <section className="find-us" id="visit" aria-labelledby="findus-title">
+          <div className="wrap find-us__grid">
             <div>
               <h2 id="findus-title" className="display h2">
                 How to find us
@@ -230,7 +230,7 @@ export default function AboutPage() {
                 <br />
                 {CAFE.street}, {CAFE.town} {CAFE.postcode}
               </address>
-              <dl className="findus__ways">
+              <dl className="find-us__ways">
                 <div>
                   <dt>On foot</dt>
                   <dd>
@@ -250,7 +250,7 @@ export default function AboutPage() {
                   <dd>Step-free entrance, a ground-floor toilet and room for a pushchair or wheelchair.</dd>
                 </div>
               </dl>
-              <div className="findus__contact">
+              <div className="find-us__contact">
                 <a href={CAFE.phoneHref}>{CAFE.phone}</a>
                 <a href={'mailto:' + CAFE.email}>{CAFE.email}</a>
               </div>

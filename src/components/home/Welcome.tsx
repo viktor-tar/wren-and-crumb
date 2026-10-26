@@ -15,7 +15,7 @@ export default function Welcome() {
             croissants and sausage rolls warm from the oven. We make everything ourselves, from the jam in the
             Victoria sponge to the rough puff on the sausage rolls.
           </p>
-          <ul className="facts" aria-label="Good to know">
+          <ul className="welcome__facts" aria-label="Good to know">
             <li>Eat in or take away</li>
             <li>28 seats and a courtyard</li>
             <li>Vegan and gluten-free bakes daily</li>
@@ -25,8 +25,8 @@ export default function Welcome() {
             Read our story
           </a>
         </div>
-        <div className="pair">
-          <div className="pair__a">
+        <div className="welcome__photos">
+          <div className="welcome__photo-a">
             <img
               src="/images/hero-counter.webp"
               srcSet="/images/hero-counter-800.webp 800w, /images/hero-counter.webp 1400w"
@@ -36,7 +36,7 @@ export default function Welcome() {
               style={{ objectPosition: '44% 50%' }}
             />
           </div>
-          <div className="pair__b">
+          <div className="welcome__photo-b">
             <img
               src="/images/window-table-800.webp"
               alt="A slice of Victoria sponge and a pot of tea at a window table"

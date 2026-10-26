@@ -14,7 +14,7 @@ export default function Instagram() {
   return (
     <section className="insta" aria-labelledby="insta-title">
       <div className="wrap">
-        <div className="sec-head">
+        <div className="section-head">
           <h2 id="insta-title" className="display h2">
             Today’s bakes on Instagram
           </h2>

@@ -65,7 +65,7 @@ export default function StaffPortal() {
     setLoginMessage(message || '');
   }, []);
 
-  if (!ready) return <p className="staff__empty">This page needs JavaScript to open the orders.</p>;
+  if (!ready) return <p className="staff-panel__empty">This page needs JavaScript to open the orders.</p>;
   if (!session)
     return (
       <Login
@@ -119,16 +119,16 @@ function Login({ message, onSignedIn }: { message: string; onSignedIn: (s: Sessi
   }
 
   return (
-    <div className="staff__login">
-      <div className="staff__login-card">
+    <div className="staff-login">
+      <div className="staff-login__card">
         <img src="/images/logo-colour.webp" alt="Wren & Crumb" width={180} height={70} />
-        <h1 className="staff__serif staff__login-title">Staff sign in</h1>
-        <form className="staff__login-form" noValidate onSubmit={submit}>
-          <label className="staff__field" htmlFor="staff-user">
+        <h1 className="staff__serif staff-login__title">Staff sign in</h1>
+        <form className="staff-login__form" noValidate onSubmit={submit}>
+          <label className="staff-field" htmlFor="staff-user">
             Username
             <input
               ref={user}
-              className="staff__input"
+              className="staff-field__input"
               id="staff-user"
               type="text"
               autoComplete="username"
@@ -137,11 +137,11 @@ function Login({ message, onSignedIn }: { message: string; onSignedIn: (s: Sessi
               required
             />
           </label>
-          <label className="staff__field" htmlFor="staff-pass">
+          <label className="staff-field" htmlFor="staff-pass">
             Password
             <input
               ref={pass}
-              className="staff__input"
+              className="staff-field__input"
               id="staff-pass"
               type="password"
               autoComplete="current-password"
@@ -151,11 +151,11 @@ function Login({ message, onSignedIn }: { message: string; onSignedIn: (s: Sessi
           <p className="staff__error" role="alert">
             {err}
           </p>
-          <button type="submit" className="staff__btn staff__btn--primary" disabled={busy}>
+          <button type="submit" className="staff-btn staff-btn--primary" disabled={busy}>
             {busy ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-        <a className="staff__login-back" href="/">
+        <a className="staff-login__back" href="/">
           Back to the website
         </a>
       </div>

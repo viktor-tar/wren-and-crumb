@@ -10,7 +10,7 @@ export default function Counter() {
   return (
     <section className="counter" id="menu" aria-labelledby="counter-title">
       <div className="wrap">
-        <div className="sec-head">
+        <div className="section-head">
           <h2 id="counter-title" className="display h2">
             On the counter today
           </h2>

@@ -9,7 +9,7 @@ const PHOTO = path.join(__dirname, '../../public/images/dishes/sausage-roll.webp
 async function openMenu(page: Page) {
   await signIn(page);
   await page.click('.staff__view:has-text("Menu")');
-  await expect(page.locator('.staff__dish').first()).toBeVisible();
+  await expect(page.locator('.staff-dish').first()).toBeVisible();
 }
 
 test.beforeEach(async () => {
@@ -19,21 +19,21 @@ test.beforeEach(async () => {
 
 test('search and section filters narrow the list', async ({ page }) => {
   await openMenu(page);
-  const all = await page.locator('.staff__dish').count();
-  await page.click('.staff__chip:has-text("Coffee, Tea & Drinks")');
+  const all = await page.locator('.staff-dish').count();
+  await page.click('.staff-chip:has-text("Coffee, Tea & Drinks")');
   await expect(page.locator('.staff__menu-section')).toHaveCount(1);
   await expect(page.locator('.staff__menu-section')).toHaveAttribute('aria-label', 'Coffee, Tea & Drinks');
 
-  await page.click('.staff__chip:has-text("All")');
+  await page.click('.staff-chip:has-text("All")');
   await page.fill('.staff__search', 'latte');
-  await expect(page.locator('.staff__dish')).not.toHaveCount(all);
-  for (const name of await page.locator('.staff__dish-name').allInnerTexts()) expect(name).toMatch(/latte/i);
+  await expect(page.locator('.staff-dish')).not.toHaveCount(all);
+  for (const name of await page.locator('.staff-dish__name').allInnerTexts()) expect(name).toMatch(/latte/i);
 });
 
 test('changing a price saves it and publishes the menu', async ({ page }) => {
   await openMenu(page);
-  const card = page.locator('.staff__dish').first();
-  const name = (await card.locator('.staff__dish-name').innerText()).trim();
+  const card = page.locator('.staff-dish').first();
+  const name = (await card.locator('.staff-dish__name').innerText()).trim();
   await card.click();
   await page.locator('dialog[open]').getByLabel('Price').fill('12.5');
   await page.click('dialog [type=submit]');
@@ -46,8 +46,8 @@ test('changing a price saves it and publishes the menu', async ({ page }) => {
 
 test('hiding a dish removes it from the public menu', async ({ page }) => {
   await openMenu(page);
-  const card = page.locator('.staff__dish').first();
-  const name = (await card.locator('.staff__dish-name').innerText()).trim();
+  const card = page.locator('.staff-dish').first();
+  const name = (await card.locator('.staff-dish__name').innerText()).trim();
   await card.click();
   await page.uncheck('dialog input[type=checkbox]');
   await page.click('dialog [type=submit]');
@@ -55,7 +55,7 @@ test('hiding a dish removes it from the public menu', async ({ page }) => {
 
   expect((await publicMenu()).items.some((i) => i.name === name)).toBe(false);
   await page.fill('.staff__search', name);
-  await expect(page.locator('.staff__dish', { hasText: name }).locator('.staff__tag--off')).toContainText(
+  await expect(page.locator('.staff-dish', { hasText: name }).locator('.staff-tag--off')).toContainText(
     'Hidden',
   );
 });
@@ -93,7 +93,7 @@ test('positions in a section stay unique after a move', async ({ page }) => {
   await openMenu(page);
   const section = page.locator('.staff__menu-section').first();
   const title = (await section.getAttribute('aria-label'))!;
-  await section.locator('.staff__dish').last().click();
+  await section.locator('.staff-dish').last().click();
   await page.locator('dialog[open]').getByLabel('Position in section').selectOption({ index: 0 }); // move it to first place
   await page.click('dialog [type=submit]');
   await expect(page.locator('dialog[open]')).toHaveCount(0);
@@ -106,7 +106,7 @@ test('positions in a section stay unique after a move', async ({ page }) => {
 test('a dish can be made a favourite for the home page', async ({ page }) => {
   await openMenu(page);
   await page.fill('.staff__search', 'Flat White');
-  await page.locator('.staff__dish', { hasText: 'Flat White' }).click();
+  await page.locator('.staff-dish', { hasText: 'Flat White' }).click();
   await page.locator('dialog[open]').getByLabel('Favourites on the home page').selectOption('1');
   await page.click('dialog [type=submit]');
   await expect(page.locator('dialog[open]')).toHaveCount(0);

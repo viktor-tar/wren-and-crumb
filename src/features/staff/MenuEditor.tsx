@@ -163,7 +163,7 @@ export default function MenuEditor(props: {
         <ViewSwitch view={props.view} setView={props.setView} />
         <button
           type="button"
-          className="staff__btn"
+          className="staff-btn"
           onClick={() => M && setEditing({ item: null })}
           disabled={!M}
         >
@@ -172,7 +172,7 @@ export default function MenuEditor(props: {
         {M && unpublished && !publishing && !queuedFor && (
           <button
             type="button"
-            className="staff__btn staff__btn--primary"
+            className="staff-btn staff-btn--primary"
             onClick={() => {
               setError('');
               void publish();
@@ -198,7 +198,7 @@ export default function MenuEditor(props: {
           </div>
         )}
         {!M ? (
-          <p className="staff__empty">{q.isFetching ? 'Opening the menu…' : 'Nothing loaded yet.'}</p>
+          <p className="staff-panel__empty">{q.isFetching ? 'Opening the menu…' : 'Nothing loaded yet.'}</p>
         ) : (
           <>
             <div className="staff__dayline">
@@ -226,7 +226,7 @@ export default function MenuEditor(props: {
                   <button
                     key={k}
                     type="button"
-                    className="staff__chip"
+                    className="staff-chip"
                     aria-pressed={section === k}
                     onClick={() => setSection(k)}
                   >
@@ -235,7 +235,7 @@ export default function MenuEditor(props: {
                 ))}
               </div>
               <input
-                className="staff__input staff__search"
+                className="staff-field__input staff__search"
                 type="search"
                 placeholder="Find a dish"
                 aria-label="Find a dish"
@@ -243,10 +243,10 @@ export default function MenuEditor(props: {
                 onChange={(e) => setSearch(e.target.value)}
               />
             </div>
-            {!sections.length && <p className="staff__empty">No dishes match.</p>}
+            {!sections.length && <p className="staff-panel__empty">No dishes match.</p>}
             {sections.map((s) => (
               <section key={s.title} className="staff__menu-section" aria-label={s.title}>
-                <h2 className="staff__serif staff__panel-title">
+                <h2 className="staff__serif staff-panel__title">
                   {s.title} <span className="staff__count">{s.dishes.length}</span>
                 </h2>
                 <div className="staff__dishes">
@@ -296,21 +296,21 @@ function DishCard({ item, call, onOpen }: { item: MenuItem; call: Call; onOpen: 
   return (
     <button
       type="button"
-      className={'staff__dish' + (item.active ? '' : ' is-hidden')}
+      className={'staff-dish' + (item.active ? '' : ' is-hidden')}
       onClick={onOpen}
       aria-label={'Edit ' + item.name}
     >
       <DishPhoto photo={item.photo} call={call} />
-      <span className="staff__dish-head">
-        <span className="staff__dish-name">{item.name}</span>
-        <span className="staff__dish-price">{item.price}</span>
+      <span className="staff-dish__head">
+        <span className="staff-dish__name">{item.name}</span>
+        <span className="staff-dish__price">{item.price}</span>
       </span>
-      {item.description && <span className="staff__dish-text">{item.description}</span>}
-      <span className="staff__tags">
-        {!item.active && <span className="staff__tag staff__tag--off">Hidden</span>}
-        {item.favourite > 0 && <span className="staff__tag">Favourite {item.favourite}</span>}
-        {item.tag && <span className="staff__tag">{item.tag}</span>}
-        {!item.photo && <span className="staff__tag staff__tag--off">No photo</span>}
+      {item.description && <span className="staff-dish__text">{item.description}</span>}
+      <span className="staff-tags">
+        {!item.active && <span className="staff-tag staff-tag--off">Hidden</span>}
+        {item.favourite > 0 && <span className="staff-tag">Favourite {item.favourite}</span>}
+        {item.tag && <span className="staff-tag">{item.tag}</span>}
+        {!item.photo && <span className="staff-tag staff-tag--off">No photo</span>}
       </span>
     </button>
   );
@@ -357,11 +357,11 @@ function DishPhoto({ photo, call, src }: { photo: MenuPhoto | null; call: Call; 
   });
   const url = src || built || fetched.data;
   return (
-    <span ref={box} className="staff__dish-media">
+    <span ref={box} className="staff-dish__media">
       {url ? (
-        <img src={url} alt="" loading="lazy" className="staff__dish-img" />
+        <img src={url} alt="" loading="lazy" className="staff-dish__img" />
       ) : (
-        <span className="staff__dish-ph">
+        <span className="staff-dish__placeholder">
           {!photo ? 'No photo' : fetched.isError ? 'Photo could not load' : 'Loading photo…'}
         </span>
       )}
@@ -585,7 +585,7 @@ function DishDialog(props: {
   }
 
   const field = (label: string, input: React.ReactNode, cls = '') => (
-    <label className={'staff__field' + (cls ? ' ' + cls : '')}>
+    <label className={'staff-field' + (cls ? ' ' + cls : '')}>
       {label}
       {input}
     </label>
@@ -593,17 +593,17 @@ function DishDialog(props: {
   return (
     <dialog
       ref={dlg}
-      className="staff__dialog staff__dialog--wide"
+      className="staff-dialog staff-dialog--wide"
       aria-label={isNew ? 'Add a dish' : 'Edit ' + item!.name}
       onCancel={(e) => {
         if (saving) e.preventDefault();
         else props.close();
       }}
     >
-      <form className="staff__dialog-form" noValidate onSubmit={submit}>
-        <h2 className="staff__serif staff__dialog-title">{isNew ? 'Add a dish' : 'Edit dish'}</h2>
-        <div className="staff__dish-form">
-          <div className="staff__photo-pick">
+      <form className="staff-dialog__form" noValidate onSubmit={submit}>
+        <h2 className="staff__serif staff-dialog__title">{isNew ? 'Add a dish' : 'Edit dish'}</h2>
+        <div className="staff-dish-form">
+          <div className="staff-dish-form__photo-pick">
             <DishPhoto photo={item?.photo ?? null} call={props.call} src={preview || undefined} />
             <input
               ref={fileRef}
@@ -615,24 +615,24 @@ function DishDialog(props: {
             />
             <button
               type="button"
-              className="staff__btn staff__btn--small"
+              className="staff-btn staff-btn--small"
               onClick={() => fileRef.current?.click()}
               disabled={!!saving}
             >
               {file || item?.photo ? 'Change photo' : 'Choose photo'}
             </button>
-            <p className="staff__hint-s">
+            <p className="staff-field__hint">
               {file
                 ? 'New photo: ' + file.name + '. It is saved when you press Save.'
                 : 'JPG, PNG, WebP or AVIF. Large photos are made smaller for the website.'}
             </p>
           </div>
-          <div className="staff__dish-fields">
+          <div className="staff-dish-form__fields">
             {field(
               'Name',
               <input
                 ref={nameRef}
-                className="staff__input"
+                className="staff-field__input"
                 value={f.name}
                 onChange={set('name')}
                 maxLength={80}
@@ -642,7 +642,7 @@ function DishDialog(props: {
               {field(
                 'Price',
                 <input
-                  className="staff__input"
+                  className="staff-field__input"
                   value={f.price}
                   onChange={set('price')}
                   inputMode="decimal"
@@ -651,7 +651,7 @@ function DishDialog(props: {
               )}
               {field(
                 'Position in section',
-                <select className="staff__input" value={f.menuOrder} onChange={set('menuOrder')}>
+                <select className="staff-field__input" value={f.menuOrder} onChange={set('menuOrder')}>
                   {Array.from({ length: nextOrder(f.category) }, (_, i) => (
                     <option key={i} value={String(i + 1)}>
                       {i + 1 + ' of ' + nextOrder(f.category) + (i === 0 ? ' (first)' : '')}
@@ -663,7 +663,7 @@ function DishDialog(props: {
             {field(
               'Menu section',
               <select
-                className="staff__input"
+                className="staff-field__input"
                 value={f.category}
                 onChange={(e) => {
                   const c = e.target.value;
@@ -685,7 +685,7 @@ function DishDialog(props: {
             {field(
               'Description',
               <textarea
-                className="staff__input staff__input--plain"
+                className="staff-field__input staff-field__input--plain"
                 rows={3}
                 maxLength={300}
                 value={f.description}
@@ -695,7 +695,7 @@ function DishDialog(props: {
             <div className="staff__grid2">
               {field(
                 'Favourites on the home page',
-                <select className="staff__input" value={f.favourite} onChange={set('favourite')}>
+                <select className="staff-field__input" value={f.favourite} onChange={set('favourite')}>
                   <option value="">Not a favourite</option>
                   {Array.from({ length: favCount() }, (_, i) => (
                     <option key={i} value={String(i + 1)}>
@@ -711,7 +711,7 @@ function DishDialog(props: {
               {field(
                 'Label',
                 <input
-                  className="staff__input"
+                  className="staff-field__input"
                   list="dish-tags"
                   value={f.tag}
                   onChange={set('tag')}
@@ -725,7 +725,7 @@ function DishDialog(props: {
                 ))}
               </datalist>
             </div>
-            <label className="staff__check">
+            <label className="staff-field__check">
               <input
                 type="checkbox"
                 checked={f.active}
@@ -738,14 +738,14 @@ function DishDialog(props: {
         <p className="staff__error" role="alert">
           {err}
         </p>
-        <div className="staff__dialog-foot">
+        <div className="staff-dialog__foot">
           <span className="staff__saving" role="status">
             {saving}
           </span>
-          <button type="button" className="staff__btn" onClick={props.close} disabled={!!saving}>
+          <button type="button" className="staff-btn" onClick={props.close} disabled={!!saving}>
             Cancel
           </button>
-          <button type="submit" className="staff__btn staff__btn--primary" disabled={!!saving}>
+          <button type="submit" className="staff-btn staff-btn--primary" disabled={!!saving}>
             {isNew ? 'Add dish' : 'Save'}
           </button>
         </div>

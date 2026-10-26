@@ -28,7 +28,7 @@ export default function Visit() {
             minutes’ walk from York Minster and twenty from the station.
           </p>
           <HoursTable />
-          <div className="good">
+          <div className="visit__good">
             <h3>Good to know</h3>
             <ul>
               {GOOD.map((g) => (

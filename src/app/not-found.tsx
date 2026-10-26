@@ -13,15 +13,15 @@ export default function NotFound() {
   return (
     <>
       <Header current="home" />
-      <main className="notfound">
-        <div className="wrap notfound__grid">
+      <main className="not-found">
+        <div className="wrap not-found__grid">
           <div>
-            <p className="notfound__code">Page not found</p>
+            <p className="not-found__code">Page not found</p>
             <h1 className="display">This slice has already gone.</h1>
             <p>
               The page you were looking for has moved or never existed. The counter is still full, though.
             </p>
-            <div className="notfound__links">
+            <div className="not-found__links">
               <a className="btn btn--green" href="/">
                 Back to the home page
                 <BtnArrow />
@@ -31,7 +31,7 @@ export default function NotFound() {
               </a>
             </div>
           </div>
-          <figure className="arch notfound__fig">
+          <figure className="arch not-found__fig">
             <img
               src="/images/dishes/raspberry-pistachio-cake.webp"
               alt="A slice of raspberry and pistachio layer cake"

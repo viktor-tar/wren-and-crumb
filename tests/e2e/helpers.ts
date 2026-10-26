@@ -46,7 +46,7 @@ export async function signIn(page: Page) {
   await page.goto('/staff');
   await page.fill('#staff-user', STAFF.username);
   await page.fill('#staff-pass', STAFF.password);
-  await page.click('.staff__login-form [type=submit]');
+  await page.click('.staff-login__form [type=submit]');
   await expect(page.locator('.staff__views')).toBeVisible();
   await expect(page.locator('.staff__dayname')).toBeVisible(); // the day has loaded
 }

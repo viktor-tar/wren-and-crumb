@@ -6,24 +6,24 @@ test.beforeEach(() => backend({ reset: true }));
 
 async function fillCake(page: Page, cake = 'Carrot Cake', size = '8 inch') {
   await page.goto('/#order');
-  await page.locator('label.cake', { hasText: cake }).click();
-  await page.locator('label.size', { hasText: size }).click();
+  await page.locator('label.choice--cake', { hasText: cake }).click();
+  await page.locator('label.choice--size', { hasText: size }).click();
   await page.fill('input[name=date]', await earliest());
-  await expect(page.locator('.slot').first()).toBeVisible();
+  await expect(page.locator('.order-form__slot').first()).toBeVisible();
 }
 
 test('a customer orders a cake and both emails go out', async ({ page }) => {
   await fillCake(page);
-  await page.locator('.slot:not([disabled])', { hasText: '10:30' }).click();
+  await page.locator('.order-form__slot:not([disabled])', { hasText: '10:30' }).click();
   await page.fill('input[name=message]', 'Happy 30th, Sam');
   await page.fill('input[name=name]', 'Emma Clarke');
   await page.fill('input[name=phone]', '07700 900123');
   await page.fill('input[name=email]', 'emma@example.com');
-  await expect(page.locator('.summary')).toContainText('£42');
+  await expect(page.locator('.order-form__summary')).toContainText('£42');
   await page.getByRole('button', { name: 'Send my order' }).click();
 
-  await expect(page.locator('.done')).toContainText('Thank you, we have your order');
-  await expect(page.locator('.done__ref')).toContainText('8 inch Carrot Cake');
+  await expect(page.locator('.order-form--done')).toContainText('Thank you, we have your order');
+  await expect(page.locator('.order-form__receipt')).toContainText('8 inch Carrot Cake');
   const { orders, mails } = await backend();
   expect(orders).toHaveLength(1);
   expect(orders[0]).toMatchObject({ cake: 'Carrot Cake', size: '8 inch', price: '£42', status: 'pending' });
@@ -33,10 +33,10 @@ test('a customer orders a cake and both emails go out', async ({ page }) => {
 test('missing details are pointed out one at a time, in order', async ({ page }) => {
   await page.goto('/#order');
   await page.getByRole('button', { name: 'Send my order' }).click();
-  await expect(page.locator('.ferror:not(:empty)')).toHaveText('Choose a cake.');
-  await page.locator('label.cake', { hasText: 'Lemon Drizzle' }).click();
+  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Choose a cake.');
+  await page.locator('label.choice--cake', { hasText: 'Lemon Drizzle' }).click();
   await page.getByRole('button', { name: 'Send my order' }).click();
-  await expect(page.locator('.ferror:not(:empty)')).toHaveText('Choose a size.');
+  await expect(page.locator('.order-form__error:not(:empty)')).toHaveText('Choose a size.');
 });
 
 test('a collection time that is full cannot be chosen', async ({ page }) => {
@@ -53,8 +53,8 @@ test('a collection time that is full cannot be chosen', async ({ page }) => {
       phone: '07700 900123',
     });
   await fillCake(page);
-  await expect(page.locator('.slot', { hasText: '11:30' })).toBeDisabled();
-  await expect(page.locator('.slot', { hasText: '12:30' })).toBeEnabled();
+  await expect(page.locator('.order-form__slot', { hasText: '11:30' })).toBeDisabled();
+  await expect(page.locator('.order-form__slot', { hasText: '12:30' })).toBeEnabled();
 });
 
 test('after an order, the next order sees the times it just took', async ({ page }) => {
@@ -70,14 +70,14 @@ test('after an order, the next order sees the times it just took', async ({ page
     phone: '07700 900123',
   });
   await fillCake(page);
-  await page.locator('.slot:not([disabled])', { hasText: '10:30' }).click();
+  await page.locator('.order-form__slot:not([disabled])', { hasText: '10:30' }).click();
   await page.fill('input[name=name]', 'Emma Clarke');
   await page.fill('input[name=phone]', '07700 900123');
   await page.fill('input[name=email]', 'emma@example.com');
   await page.getByRole('button', { name: 'Send my order' }).click();
-  await expect(page.locator('.done')).toBeVisible();
+  await expect(page.locator('.order-form--done')).toBeVisible();
   await page.getByRole('button', { name: 'Order another cake' }).click();
-  await expect(page.locator('.slot', { hasText: '10:30' })).toBeDisabled();
+  await expect(page.locator('.order-form__slot', { hasText: '10:30' })).toBeDisabled();
 });
 
 test('a day that is too soon says so', async ({ page }) => {

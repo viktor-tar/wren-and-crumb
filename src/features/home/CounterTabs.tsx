@@ -25,7 +25,7 @@ export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
 
   return (
     <>
-      <div className="tabs" role="tablist" aria-label="Menu sections">
+      <div className="counter__tabs" role="tablist" aria-label="Menu sections">
         {tabs.map((t, i) => (
           <button
             key={t.id}
@@ -38,7 +38,7 @@ export default function CounterTabs({ tabs }: { tabs: CounterTab[] }) {
             aria-selected={i === on}
             aria-controls="counter-panel"
             tabIndex={i === on ? 0 : -1}
-            className="tab"
+            className="counter__tab"
             onClick={() => setOn(i)}
             onKeyDown={(e) => key(e, i)}
           >

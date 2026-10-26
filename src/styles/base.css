@@ -119,9 +119,6 @@ address {
   font-size: clamp(17px, 1.4vw, 19px);
   line-height: 1.6;
 }
-.muted {
-  color: var(--muted);
-}
 .skip-link {
   position: absolute;
   left: 16px;
@@ -472,18 +469,18 @@ address {
 }
 
 /* ---------- shared pieces ---------- */
-.sec-head {
+.section-head {
   display: flex;
   justify-content: space-between;
   align-items: end;
   gap: 32px 48px;
 }
-.sec-head p {
+.section-head p {
   max-width: 400px;
   color: var(--muted);
 }
 @media (max-width: 800px) {
-  .sec-head {
+  .section-head {
     flex-direction: column;
     align-items: start;
   }

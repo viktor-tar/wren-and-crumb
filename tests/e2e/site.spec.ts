@@ -13,14 +13,14 @@ test('the home page shows the café, the counter and the order form', async ({ p
   await expect(page.locator('.counter__grid')).toContainText('Flat White');
   await expect(page.getByRole('tab', { name: 'Drinks' })).toHaveAttribute('aria-selected', 'true');
 
-  await expect(page.locator('#order label.cake')).toHaveCount(6);
+  await expect(page.locator('#order label.choice--cake')).toHaveCount(6);
   await expect(page.locator('#visit')).toContainText('Fossgate, York YO1 9TA');
 });
 
 test('the full menu lists every section with prices', async ({ page }) => {
   await page.goto('/menu');
-  await expect(page.locator('.msection')).toHaveCount(7);
-  await expect(page.locator('.mitem')).toHaveCount(46);
+  await expect(page.locator('.menu-section')).toHaveCount(7);
+  await expect(page.locator('.menu-section__item')).toHaveCount(46);
   await expect(page.locator('#breakfast-and-brunch')).toContainText('Buttermilk Pancakes');
   await expect(page.locator('#breakfast-and-brunch')).toContainText('£8.95');
 });

@@ -18,7 +18,7 @@ export function Btn(props: {
   return (
     <button
       type="button"
-      className={'staff__btn' + (props.cls ? ' ' + props.cls : '')}
+      className={'staff-btn' + (props.cls ? ' ' + props.cls : '')}
       onClick={props.onClick}
       disabled={props.disabled}
       aria-label={props.label}
@@ -65,7 +65,7 @@ export function Who({ session, signOut }: { session: Session; signOut: (m: strin
   return (
     <div className="staff__who">
       <span>{session.name}</span>
-      <button type="button" className="staff__btn staff__btn--small" onClick={() => signOut('')}>
+      <button type="button" className="staff-btn staff-btn--small" onClick={() => signOut('')}>
         Sign out
       </button>
     </div>
