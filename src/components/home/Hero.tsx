@@ -7,10 +7,11 @@ export default function Hero() {
   return (
     <section className="hero" data-header-over aria-labelledby="hero-title">
       <div className="hero__stage">
+        {/* the film's own first frame, so the still and the film line up exactly when the film takes over */}
         <img
           className="hero__poster"
-          src="/images/shopfront-dusk.webp"
-          srcSet="/images/shopfront-dusk-800.webp 800w, /images/shopfront-dusk-1400.webp 1400w, /images/shopfront-dusk.webp 2400w"
+          src="/film/wc-film-001.webp"
+          srcSet="/film/small/wc-film-001.webp 960w, /film/wc-film-001.webp 1600w"
           sizes="100vw"
           alt="The Wren & Crumb shopfront on Fossgate in the evening, its windows lit"
           fetchPriority="high"

@@ -35,15 +35,31 @@ export default function HeroFilm() {
     const canvas = document.createElement('canvas');
     holder.appendChild(canvas);
     const ctx = canvas.getContext('2d')!;
-    const small =
-      Math.min(window.innerWidth, window.innerHeight * 1.78) * Math.min(2, devicePixelRatio) <= 1100;
+    // the same size of frames as the still the browser chose, so nothing changes when the film takes over
+    const poster = document.querySelector<HTMLImageElement>('.hero__poster');
+    const small = poster?.currentSrc
+      ? poster.currentSrc.includes('/film/small/')
+      : Math.min(window.innerWidth, window.innerHeight * 1.78) * Math.min(2, devicePixelRatio) <= 1100;
     const imgs: (HTMLImageElement | null)[] = new Array(FRAMES).fill(null);
     let current = -1,
       want = 0,
       raf = 0,
       dead = false;
 
+    // where the still sits in its frame (object-position, in %), read once so the film matches it at every size
+    let fx = 0.5,
+      fy = 0.6;
+    function place() {
+      const pos = poster ? getComputedStyle(poster).objectPosition.split(' ') : [];
+      if (pos.length === 2 && pos.every((v) => v.endsWith('%'))) {
+        fx = parseFloat(pos[0]) / 100;
+        fy = parseFloat(pos[1]) / 100;
+      }
+    }
+    place();
+
     function size() {
+      place();
       const r = holder!.getBoundingClientRect(),
         dpr = Math.min(2, devicePixelRatio || 1);
       canvas.width = Math.round(r.width * dpr);
@@ -68,11 +84,11 @@ export default function HeroFilm() {
       const img = imgs[i]!,
         cw = canvas.width,
         ch = canvas.height;
-      // cover, keeping the shop's door near the middle
+      // cover, placed exactly like the still (its CSS object-position), so the two line up
       const k = Math.max(cw / img.naturalWidth, ch / img.naturalHeight);
       const w = img.naturalWidth * k,
         h = img.naturalHeight * k;
-      ctx.drawImage(img, (cw - w) / 2, (ch - h) * 0.6, w, h);
+      ctx.drawImage(img, (cw - w) * fx, (ch - h) * fy, w, h);
       holder!.classList.add('is-on');
     }
     function progress() {
