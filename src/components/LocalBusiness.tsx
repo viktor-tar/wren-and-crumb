@@ -6,7 +6,7 @@ const data = {
   '@type': 'Bakery',
   name: 'Wren & Crumb',
   description:
-    'A bakery café on Fossgate, York. Homemade cakes, pastries and coffee to eat in or take away, and celebration cakes to order.',
+    'An independent bakery café on historic Fossgate, York. Cakes, pastries and coffee baked from scratch each morning, and celebration cakes made to order.',
   ...(SITE_URL ? { url: SITE_URL, image: SITE_URL + '/images/social-share.jpg' } : {}),
   telephone: '+441632960571',
   email: CAFE.email,
