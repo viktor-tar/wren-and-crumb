@@ -27,7 +27,7 @@ test('a customer orders a cake and both emails go out', async ({ page }) => {
   const { orders, mails } = await backend();
   expect(orders).toHaveLength(1);
   expect(orders[0]).toMatchObject({ cake: 'Carrot Cake', size: '8 inch', price: '£42', status: 'pending' });
-  expect(mails.map((m) => m.to)).toEqual(['vikstarweb@gmail.com', 'emma@example.com']);
+  expect(mails.map((m) => m.to)).toEqual(['orders@example.com', 'emma@example.com']);
 });
 
 test('missing details are pointed out one at a time, in order', async ({ page }) => {

@@ -18,7 +18,7 @@ var WC_ORDER_COLS = ['id', 'ref', 'created', 'date', 'time', 'cake', 'size', 'pr
 
 var WC_DEFAULT_SETTINGS = [
   ['cafeName', 'Wren & Crumb', 'Name used in emails'],
-  ['cafeEmail', 'vikstarweb@gmail.com', 'New cake orders are emailed here'],
+  ['cafeEmail', 'orders@example.com', 'New cake orders are emailed here'],
   ['portalUrl', 'https://wren-and-crumb.netlify.app/staff', 'Link to the staff page, used in emails to the café'],
   ['timezone', 'Europe/London', 'Time zone the café runs on'],
   ['noticeHours', '48', 'Hours of notice a cake order needs'],
